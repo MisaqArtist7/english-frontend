@@ -42,16 +42,50 @@ function getMessageText(message: UIMessage): string {
     .join("");
 }
 
+function renderInlineMarkdown(line: string) {
+  const tokens = line.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+  return tokens.map((token, idx) => {
+    if (token.startsWith("**") && token.endsWith("**")) {
+      return (
+        <strong key={idx} className="font-bold text-foreground">
+          {token.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (token.startsWith("`") && token.endsWith("`")) {
+      return (
+        <code
+          key={idx}
+          dir="ltr"
+          className="mx-0.5 inline-block rounded bg-muted px-1.5 py-0.5 font-mono text-[12px]"
+        >
+          {token.slice(1, -1)}
+        </code>
+      );
+    }
+    return <span key={idx}>{token}</span>;
+  });
+}
+
+function FormattedLines({ text, className }: { text: string; className?: string }) {
+  const lines = text.split("\n").filter((line) => line.trim().length > 0);
+  return (
+    <div className={cn("space-y-1.5", className)}>
+      {lines.map((line, idx) => (
+        <p key={idx} dir="auto" className="leading-7">
+          {renderInlineMarkdown(line)}
+        </p>
+      ))}
+    </div>
+  );
+}
+
 function AssistantMessageBody({ text }: { text: string }) {
   const marker = "**💡 اصلاح و نکته:**";
   const markerIdx = text.indexOf(marker);
 
   if (markerIdx === -1) {
-    return (
-      <p dir="auto" className="whitespace-pre-wrap text-sm leading-7">
-        {text}
-      </p>
-    );
+    return <FormattedLines text={text} className="text-sm" />;
   }
 
   const mainPart = text.slice(0, markerIdx).trim();
@@ -59,18 +93,14 @@ function AssistantMessageBody({ text }: { text: string }) {
 
   return (
     <div className="space-y-3">
-      {mainPart && (
-        <p dir="ltr" className="whitespace-pre-wrap text-left text-sm leading-7">
-          {mainPart}
-        </p>
-      )}
+      {mainPart && <FormattedLines text={mainPart} className="text-sm" />}
       {correctionPart && (
         <div
           dir="rtl"
-          className="rounded-xl border border-primary/25 bg-primary/8 px-3.5 py-2.5 text-right text-xs leading-6 text-foreground"
+          className="rounded-xl border border-primary/25 bg-primary/8 px-3.5 py-2.5 text-right text-xs text-foreground"
         >
-          <p className="mb-1 font-bold text-primary">💡 اصلاح و نکته:</p>
-          <p className="whitespace-pre-wrap">{correctionPart}</p>
+          <p className="mb-1.5 font-bold text-primary">💡 اصلاح و نکته:</p>
+          <FormattedLines text={correctionPart} className="text-xs" />
         </div>
       )}
     </div>
