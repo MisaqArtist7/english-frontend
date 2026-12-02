@@ -12,6 +12,7 @@ export const siteConfig = {
     { label: "مکالمه آزاد", href: "/discussions" },
     { label: "پادکست", href: "/podcasts" },
     { label: "تعیین سطح", href: "/placement-tests" },
+    { label: "مربی AI", href: "/ai-tutor" },
     { label: "اساتید", href: "/instructors" },
   ],
 } as const;

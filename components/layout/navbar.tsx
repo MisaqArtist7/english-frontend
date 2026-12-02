@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   Bell,
   BookOpen,
+  Bot,
   ClipboardCheck,
   Headphones,
   LayoutDashboard,
@@ -32,6 +33,7 @@ const NAV_ICONS: Record<string, LucideIcon> = {
   "/discussions": MessageSquare,
   "/podcasts": Headphones,
   "/placement-tests": ClipboardCheck,
+  "/ai-tutor": Bot,
   "/instructors": Users,
 };
 
