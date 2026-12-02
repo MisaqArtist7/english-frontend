@@ -85,35 +85,21 @@ export function AiTutorWorkspace() {
   const [input, setInput] = useState("");
   const scrollRef = useRef<HTMLDivElement | null>(null);
 
-  // Keep latest config in a ref so DefaultChatTransport always sends fresh values
-  const configRef = useRef({ language, level, scenario, token });
-  useEffect(() => {
-    configRef.current = { language, level, scenario, token };
-  }, [language, level, scenario, token]);
-
   const transport = useMemo(
     () =>
       new DefaultChatTransport({
         api: `${siteConfig.apiBaseUrl}/ai/chat`,
-        headers: () => {
-          const activeToken = configRef.current.token;
-          return activeToken ? { Authorization: `Bearer ${activeToken}` } : {};
-        },
-        body: () => ({
-          language: configRef.current.language,
-          level: configRef.current.level,
-          scenario: configRef.current.scenario,
-        }),
+        headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+        body: { language, level, scenario },
         prepareSendMessagesRequest: ({ messages, body, headers }) => ({
           body: {
             ...body,
-            // Backend allows up to 20 recent messages per request
             messages: messages.slice(-20),
           },
           headers,
         }),
       }),
-    [],
+    [language, level, scenario, token],
   );
 
   const { messages, sendMessage, setMessages, status, stop, error } = useChat({
