@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { RegisterForm } from "@/features/auth";
 
 export const metadata: Metadata = {
-  title: "ثبت‌نام کاربر جدید | آکادمی زبان",
+  title: "ثبت‌نام کاربر جدید | وکالین",
 };
 
 export default function RegisterPage() {

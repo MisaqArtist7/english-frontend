@@ -26,7 +26,7 @@ export const MOCK_LIVE_CLASSES: LiveClassItem[] = [
     discountPercent: 20,
     status: "open",
     isEnrolled: false,
-    metaTitle: "کلاس آنلاین فشرده آیلتس | آکادمی زبان",
+    metaTitle: "کلاس آنلاین فشرده آیلتس | وکالین",
     metaDescription:
       "کلاس زنده گروهی آمادگی آیلتس در ۱۲ جلسه با ظرفیت محدود و تمرین مستقیم Speaking و Writing.",
     instructor: {
@@ -62,7 +62,7 @@ export const MOCK_LIVE_CLASSES: LiveClassItem[] = [
     discountPercent: 0,
     status: "open",
     isEnrolled: false,
-    metaTitle: "کلاس خصوصی آلمانی مصاحبه سفارت | آکادمی زبان",
+    metaTitle: "کلاس خصوصی آلمانی مصاحبه سفارت | وکالین",
     metaDescription:
       "شبیه‌سازی کامل مصاحبه سفارت آلمان و تمرین مکالمه سطح B1 به صورت خصوصی.",
     instructor: {
@@ -98,7 +98,7 @@ export const MOCK_LIVE_CLASSES: LiveClassItem[] = [
     discountPercent: 15,
     status: "open",
     isEnrolled: false,
-    metaTitle: "کلاس آنلاین انگلیسی تجاری | آکادمی زبان",
+    metaTitle: "کلاس آنلاین انگلیسی تجاری | وکالین",
     metaDescription:
       "تمرین زنده جلسات کاری، مذاکره و ارائه به زبان انگلیسی در گروه کوچک.",
     instructor: {

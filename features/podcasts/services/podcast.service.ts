@@ -19,7 +19,7 @@ export const MOCK_PODCASTS: PodcastItem[] = [
     level: "B1",
     durationMinutes: 14,
     status: "published",
-    metaTitle: "پادکست اصطلاحات روزمره انگلیسی - اپیزود ۱ | آکادمی زبان",
+    metaTitle: "پادکست اصطلاحات روزمره انگلیسی - اپیزود ۱ | وکالین",
     metaDescription:
       "گوش دادن به پادکست آموزشی انگلیسی سطح B1 همراه با متن کامل (Transcription).",
   },
@@ -38,7 +38,7 @@ export const MOCK_PODCASTS: PodcastItem[] = [
     level: "A2",
     durationMinutes: 11,
     status: "published",
-    metaTitle: "پادکست مکالمه در کافه به زبان آلمانی | آکادمی زبان",
+    metaTitle: "پادکست مکالمه در کافه به زبان آلمانی | وکالین",
     metaDescription:
       "آموزش شنیداری آلمانی سطح A2 با متن کامل برای سفارش در کافه و رستوران.",
   },

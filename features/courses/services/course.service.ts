@@ -20,7 +20,7 @@ export const MOCK_COURSES: CourseDetail[] = [
     discountPercent: 30,
     lessonsCount: 4,
     isEnrolled: false,
-    metaTitle: "دوره مسترکلاس Speaking آیلتس | آکادمی زبان",
+    metaTitle: "دوره مسترکلاس Speaking آیلتس | وکالین",
     metaDescription:
       "یادگیری تکنیک‌های حرفه‌ای IELTS Speaking با تمرین‌های عملی و پیش‌نمایش رایگان جلسات اول.",
     instructor: {
@@ -96,7 +96,7 @@ export const MOCK_COURSES: CourseDetail[] = [
     discountPercent: 20,
     lessonsCount: 3,
     isEnrolled: false,
-    metaTitle: "دوره زبان آلمانی از صفر تا A2 | آکادمی زبان",
+    metaTitle: "دوره زبان آلمانی از صفر تا A2 | وکالین",
     metaDescription:
       "آموزش کامل زبان آلمانی سطح A1 و A2 ویژه مهاجرت تحصیلی و کاری با تمرین‌های صوتی و ویدیویی.",
     instructor: {
@@ -160,7 +160,7 @@ export const MOCK_COURSES: CourseDetail[] = [
     discountPercent: 0,
     lessonsCount: 3,
     isEnrolled: false,
-    metaTitle: "دوره انگلیسی تجاری و مصاحبه شغلی | آکادمی زبان",
+    metaTitle: "دوره انگلیسی تجاری و مصاحبه شغلی | وکالین",
     metaDescription:
       "تسلط بر مکاتبات و مکالمات محیط کار بین‌المللی و مصاحبه‌های شغلی به زبان انگلیسی.",
     instructor: {

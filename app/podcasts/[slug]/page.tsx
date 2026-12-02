@@ -19,10 +19,10 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const { data } = await getPodcastBySlug(slug);
-  if (!data) return { title: "پادکست یافت نشد | آکادمی زبان" };
+  if (!data) return { title: "پادکست یافت نشد | وکالین" };
 
   return {
-    title: data.metaTitle ?? `${data.title} | آکادمی زبان`,
+    title: data.metaTitle ?? `${data.title} | وکالین`,
     description:
       data.metaDescription ??
       data.description?.slice(0, 160) ??

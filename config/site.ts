@@ -1,6 +1,6 @@
 export const siteConfig = {
-  name: "آکادمی زبان",
-  englishName: "Lingua Academy",
+  name: "وکالین",
+  englishName: "Vocalin",
   description:
     "پلتفرم جامع آموزش زبان انگلیسی و آلمانی با اساتید تاییدشده، دوره‌های ویدیویی ساختاریافته، کلاس‌های آنلاین و جلسات مکالمه آزاد.",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",

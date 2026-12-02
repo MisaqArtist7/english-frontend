@@ -14,7 +14,7 @@ export async function generateMetadata({
   const { data } = await getInstructorBySlug(slug);
 
   if (!data) {
-    return { title: "استاد یافت نشد | آکادمی زبان" };
+    return { title: "استاد یافت نشد | وکالین" };
   }
 
   return {

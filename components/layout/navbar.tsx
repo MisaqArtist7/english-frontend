@@ -7,7 +7,6 @@ import {
   Bell,
   BookOpen,
   ClipboardCheck,
-  GraduationCap,
   Headphones,
   LayoutDashboard,
   LogIn,
@@ -24,6 +23,7 @@ import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
 import { getDefaultPanelPath, useAuth } from "@/features/auth";
 import { cn } from "@/lib/utils";
+import { BrandLogo } from "./brand-logo";
 import { ThemeToggle } from "./theme-toggle";
 
 const NAV_ICONS: Record<string, LucideIcon> = {
@@ -95,16 +95,8 @@ export function Navbar() {
       <header className="border-b border-border bg-card/95 shadow-xs backdrop-blur-md">
         <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-5">
-            <Link
-              href="/"
-              className="group flex shrink-0 items-center gap-2.5 text-lg font-extrabold tracking-tight text-foreground"
-            >
-              <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm transition-transform group-hover:scale-105">
-                <GraduationCap className="size-5" />
-              </span>
-              <span>
-                آکادمی <span className="text-primary">زبان</span>
-              </span>
+            <Link href="/" aria-label="صفحه اصلی وکالین">
+              <BrandLogo />
             </Link>
 
             <Suspense fallback={null}>

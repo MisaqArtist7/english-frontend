@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { StudentPanel } from "@/features/panels";
 
 export const metadata: Metadata = {
-  title: "پنل دانشجو | آکادمی زبان",
+  title: "پنل دانشجو | وکالین",
 };
 
 export default function StudentPanelPage() {

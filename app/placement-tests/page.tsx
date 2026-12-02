@@ -14,7 +14,7 @@ import { getPlacementTests } from "@/features/placement-tests";
 import { LANGUAGE_LABELS } from "@/types/common";
 
 export const metadata: Metadata = {
-  title: "آزمون تعیین سطح هوشمند انگلیسی و آلمانی | آکادمی زبان",
+  title: "آزمون تعیین سطح هوشمند انگلیسی و آلمانی | وکالین",
   description:
     "تعیین سطح رایگان و آنلاین CEFR (A1 تا C2) برای زبان انگلیسی و آلمانی با نتیجه آنی.",
 };

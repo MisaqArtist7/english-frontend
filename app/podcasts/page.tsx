@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getPodcasts, PodcastsCatalog } from "@/features/podcasts";
 
 export const metadata: Metadata = {
-  title: "پادکست‌های آموزشی انگلیسی و آلمانی | آکادمی زبان",
+  title: "پادکست‌های آموزشی انگلیسی و آلمانی | وکالین",
   description:
     "گوش دادن به پادکست‌های آموزشی زبان انگلیسی و آلمانی همراه با متن کامل (Transcription).",
 };

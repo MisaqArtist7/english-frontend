@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { VerifyOtpForm } from "@/features/auth";
 
 export const metadata: Metadata = {
-  title: "تایید کد یکبارمصرف | آکادمی زبان",
+  title: "تایید کد یکبارمصرف | وکالین",
 };
 
 export default function VerifyOtpPage() {

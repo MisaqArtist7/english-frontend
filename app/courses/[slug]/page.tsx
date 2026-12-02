@@ -14,11 +14,11 @@ export async function generateMetadata({
   const { data } = await getCourseBySlug(slug);
 
   if (!data) {
-    return { title: "دوره یافت نشد | آکادمی زبان" };
+    return { title: "دوره یافت نشد | وکالین" };
   }
 
   return {
-    title: data.metaTitle ?? `${data.title} | آکادمی زبان`,
+    title: data.metaTitle ?? `${data.title} | وکالین`,
     description: data.metaDescription ?? data.description.slice(0, 160),
   };
 }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getLiveClasses, LiveClassesCatalog } from "@/features/live-classes";
 
 export const metadata: Metadata = {
-  title: "کلاس‌های آنلاین گروهی و خصوصی | آکادمی زبان",
+  title: "کلاس‌های آنلاین گروهی و خصوصی | وکالین",
   description:
     "ثبت‌نام در کلاس‌های زنده آنلاین انگلیسی و آلمانی با ظرفیت محدود و اساتید تاییدشده.",
 };

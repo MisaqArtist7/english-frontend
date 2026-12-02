@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getInstructors, InstructorsCatalog } from "@/features/instructors";
 
 export const metadata: Metadata = {
-  title: "اساتید زبان انگلیسی و آلمانی | آکادمی زبان",
+  title: "اساتید زبان انگلیسی و آلمانی | وکالین",
   description:
     "لیست اساتید تاییدشده زبان انگلیسی و آلمانی به همراه سوابق تدریس و مدارک بین‌المللی.",
 };

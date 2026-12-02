@@ -35,10 +35,10 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const { data } = await getLiveClassBySlug(slug);
-  if (!data) return { title: "کلاس یافت نشد | آکادمی زبان" };
+  if (!data) return { title: "کلاس یافت نشد | وکالین" };
 
   return {
-    title: data.metaTitle ?? `${data.title} | آکادمی زبان`,
+    title: data.metaTitle ?? `${data.title} | وکالین`,
     description: data.metaDescription ?? data.scheduleDescription,
   };
 }

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { CoursesCatalog, getCourses } from "@/features/courses";
 
 export const metadata: Metadata = {
-  title: "دوره‌های ضبط‌شده انگلیسی و آلمانی | آکادمی زبان",
+  title: "دوره‌های ضبط‌شده انگلیسی و آلمانی | وکالین",
   description:
     "مشاهده و فیلتر دوره‌های ویدیویی زبان انگلیسی و آلمانی بر اساس سطح CEFR از A1 تا C2.",
 };

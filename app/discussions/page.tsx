@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { DiscussionsCatalog, getDiscussions } from "@/features/discussions";
 
 export const metadata: Metadata = {
-  title: "جلسات مکالمه آزاد (Free Discussion) | آکادمی زبان",
+  title: "جلسات مکالمه آزاد (Free Discussion) | وکالین",
   description:
     "رزرو آنلاین جلسات مکالمه آزاد انگلیسی و آلمانی با اساتید تاییدشده.",
 };
