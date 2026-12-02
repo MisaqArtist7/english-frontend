@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -35,12 +36,22 @@ export function InstructorDetail({
         <Card className="lg:col-span-2">
           <CardHeader className="gap-4">
             <div className="flex flex-wrap items-center gap-4">
-              <div className="flex size-16 items-center justify-center rounded-2xl bg-primary/10 text-xl font-bold text-primary">
-                {instructor.user.fullName
-                  .split(" ")
-                  .slice(0, 2)
-                  .map((p) => p[0])
-                  .join(" ")}
+              <div className="relative flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-border bg-primary/10 text-xl font-bold text-primary">
+                {instructor.user.avatarUrl ? (
+                  <Image
+                    src={instructor.user.avatarUrl}
+                    alt={instructor.user.fullName}
+                    fill
+                    sizes="80px"
+                    className="object-cover"
+                  />
+                ) : (
+                  instructor.user.fullName
+                    .split(" ")
+                    .slice(0, 2)
+                    .map((p) => p[0])
+                    .join(" ")
+                )}
               </div>
               <div className="space-y-1">
                 <div className="flex items-center gap-2">

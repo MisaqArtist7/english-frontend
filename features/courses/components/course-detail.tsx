@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -44,8 +45,20 @@ export function CourseDetail({ course }: { course: CourseDetailType }) {
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
-          <Card>
-            <CardHeader className="space-y-3">
+          <Card className="overflow-hidden pt-0">
+            {course.thumbnailUrl && (
+              <div className="relative aspect-21/9 w-full border-b border-border bg-accent/40">
+                <Image
+                  src={course.thumbnailUrl}
+                  alt={course.title}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 66vw"
+                  priority
+                  className="object-cover"
+                />
+              </div>
+            )}
+            <CardHeader className="space-y-3 pt-5">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge className="gap-1">
                   <Globe className="size-3" />

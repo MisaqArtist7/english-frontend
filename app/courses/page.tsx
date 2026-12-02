@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { CoursesCatalog, getCourses } from "@/features/courses";
 
@@ -12,7 +13,13 @@ export default async function CoursesPage() {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
-      <CoursesCatalog courses={data} isMock={isMock} />
+      <Suspense
+        fallback={
+          <div className="h-96 animate-pulse rounded-2xl border border-border bg-muted/40" />
+        }
+      >
+        <CoursesCatalog courses={data} isMock={isMock} />
+      </Suspense>
     </div>
   );
 }

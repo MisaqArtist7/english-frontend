@@ -10,7 +10,7 @@ export const MOCK_COURSES: CourseDetail[] = [
     slug: "ielts-speaking-master",
     description:
       "آموزش گام‌به‌گام ساختار پاسخ‌دهی در هر سه بخش مصاحبه آیلتس، گسترش دامنه واژگان، اصلاح اشتباهات پرتکرار و تحلیل نمونه‌مصاحبه‌های واقعی.",
-    thumbnailUrl: null,
+    thumbnailUrl: "/images/course-ielts.jpg",
     language: "english",
     level: "B2",
     price: 1500000,
@@ -27,7 +27,7 @@ export const MOCK_COURSES: CourseDetail[] = [
       id: 1,
       slug: "sara-mohammadi",
       headline: "مدرس تخصصی آیلتس و زبان آلمانی (Goethe)",
-      user: { id: 3, fullName: "سارا محمدی", avatarUrl: null },
+      user: { id: 3, fullName: "سارا محمدی", avatarUrl: "/images/instructor-sara.jpg" },
     },
     lessons: [
       {
@@ -86,7 +86,7 @@ export const MOCK_COURSES: CourseDetail[] = [
     slug: "german-zero-to-a2",
     description:
       "شروع اصولی زبان آلمانی با تلفظ استاندارد، گرامر کاربردی (آرتیکل‌ها، صرف افعال و ساختار جمله) و مکالمات ضروری زندگی در آلمان.",
-    thumbnailUrl: null,
+    thumbnailUrl: "/images/course-german.jpg",
     language: "german",
     level: "A1",
     price: 1800000,
@@ -103,7 +103,7 @@ export const MOCK_COURSES: CourseDetail[] = [
       id: 3,
       slug: "niloufar-karimi",
       headline: "مدرس آلمانی مهاجرتی و آمادگی آزمون TestDaF",
-      user: { id: 5, fullName: "نیلوفر کریمی", avatarUrl: null },
+      user: { id: 5, fullName: "نیلوفر کریمی", avatarUrl: "/images/instructor-niloufar.jpg" },
     },
     lessons: [
       {
@@ -150,7 +150,7 @@ export const MOCK_COURSES: CourseDetail[] = [
     slug: "business-english-interviews",
     description:
       "آمادگی کامل برای جلسات کاری، نوشتن ایمیل‌های حرفه‌ای، ارائه پروژه و پاسخ به سوالات چالشی مصاحبه‌های بین‌المللی.",
-    thumbnailUrl: null,
+    thumbnailUrl: "/images/course-business.jpg",
     language: "english",
     level: "B1",
     price: 1250000,
@@ -167,7 +167,7 @@ export const MOCK_COURSES: CourseDetail[] = [
       id: 2,
       slug: "amir-hosseini",
       headline: "متخصص مکالمه کاربردی انگلیسی و انگلیسی تجاری",
-      user: { id: 4, fullName: "امیر حسینی", avatarUrl: null },
+      user: { id: 4, fullName: "امیر حسینی", avatarUrl: "/images/instructor-amir.jpg" },
     },
     lessons: [
       {

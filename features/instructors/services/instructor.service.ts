@@ -23,7 +23,7 @@ export const MOCK_INSTRUCTORS: InstructorProfile[] = [
     user: {
       id: 3,
       fullName: "سارا محمدی",
-      avatarUrl: null,
+      avatarUrl: "/images/instructor-sara.jpg",
     },
   },
   {
@@ -45,7 +45,7 @@ export const MOCK_INSTRUCTORS: InstructorProfile[] = [
     user: {
       id: 4,
       fullName: "امیر حسینی",
-      avatarUrl: null,
+      avatarUrl: "/images/instructor-amir.jpg",
     },
   },
   {
@@ -67,7 +67,7 @@ export const MOCK_INSTRUCTORS: InstructorProfile[] = [
     user: {
       id: 5,
       fullName: "نیلوفر کریمی",
-      avatarUrl: null,
+      avatarUrl: "/images/instructor-niloufar.jpg",
     },
   },
 ];

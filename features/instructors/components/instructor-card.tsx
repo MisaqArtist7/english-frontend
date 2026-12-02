@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Award, BadgeCheck, Briefcase, Globe } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -26,26 +27,40 @@ export function InstructorCard({
   instructor: InstructorProfile;
 }) {
   return (
-    <Card className="flex h-full flex-col justify-between transition-shadow hover:shadow-md">
+    <Card className="group flex h-full flex-col justify-between border-border/80 transition-all duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5">
       <div>
-        <CardHeader className="gap-3">
-          <div className="flex items-start gap-3">
-            <div className="flex size-13 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-base font-bold text-primary">
-              {getInitials(instructor.user.fullName)}
+        <CardHeader className="gap-3.5">
+          <div className="flex items-start gap-3.5">
+            <div className="relative size-16 shrink-0 overflow-hidden rounded-2xl border border-border bg-primary/10">
+              {instructor.user.avatarUrl ? (
+                <Image
+                  src={instructor.user.avatarUrl}
+                  alt={instructor.user.fullName}
+                  fill
+                  sizes="64px"
+                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+              ) : (
+                <span className="flex h-full w-full items-center justify-center text-base font-bold text-primary">
+                  {getInitials(instructor.user.fullName)}
+                </span>
+              )}
             </div>
             <div className="min-w-0 flex-1 space-y-1">
               <div className="flex items-center gap-1.5">
-                <CardTitle className="truncate text-base">
-                  {instructor.user.fullName}
+                <CardTitle className="truncate text-base font-bold transition-colors group-hover:text-primary">
+                  <Link href={`/instructors/${instructor.slug}`}>
+                    {instructor.user.fullName}
+                  </Link>
                 </CardTitle>
                 {instructor.isVerified && (
                   <BadgeCheck
-                    className="size-4 shrink-0 text-success"
+                    className="size-4 shrink-0 text-primary"
                     aria-label="استاد تاییدشده"
                   />
                 )}
               </div>
-              <p className="line-clamp-2 text-xs text-muted-foreground">
+              <p className="line-clamp-2 text-xs leading-5 text-muted-foreground">
                 {instructor.headline}
               </p>
             </div>
@@ -54,7 +69,7 @@ export function InstructorCard({
           <div className="flex flex-wrap gap-1.5">
             {instructor.languages.map((lang) => (
               <Badge key={lang} variant="secondary" className="gap-1">
-                <Globe className="size-3" />
+                <Globe className="size-3 text-primary" />
                 {LANGUAGE_LABELS[lang]}
               </Badge>
             ))}
@@ -65,8 +80,8 @@ export function InstructorCard({
           </div>
         </CardHeader>
 
-        <CardContent className="space-y-3 pt-2">
-          <p className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+        <CardContent className="space-y-3 pt-1">
+          <p className="line-clamp-3 text-xs leading-6 text-muted-foreground sm:text-sm">
             {instructor.bio}
           </p>
 
@@ -74,7 +89,11 @@ export function InstructorCard({
             <div className="flex flex-wrap items-center gap-1.5">
               <Award className="size-3.5 text-primary" />
               {instructor.certificates.map((cert) => (
-                <Badge key={cert} variant="outline" className="font-mono text-[11px]">
+                <Badge
+                  key={cert}
+                  variant="outline"
+                  className="font-mono text-[11px]"
+                >
                   {cert}
                 </Badge>
               ))}
@@ -83,7 +102,7 @@ export function InstructorCard({
         </CardContent>
       </div>
 
-      <CardFooter className="justify-between">
+      <CardFooter className="justify-between bg-muted/30">
         <span className="text-xs text-muted-foreground">
           {instructor.age ? `${instructor.age} ساله` : "استاد تاییدشده"}
         </span>

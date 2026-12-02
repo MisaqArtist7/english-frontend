@@ -3,7 +3,13 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, LogOut, Sparkles, UserCircle2 } from "lucide-react";
+import {
+  Bell,
+  GraduationCap,
+  LogOut,
+  Sparkles,
+  UserCircle2,
+} from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
@@ -27,9 +33,9 @@ function NavLinks() {
             key={item.href}
             href={item.href}
             className={cn(
-              "rounded-lg px-3 py-1.5 text-sm font-medium transition-colors",
+              "rounded-xl px-3.5 py-2 text-sm font-medium transition-all",
               isActive
-                ? "bg-secondary text-secondary-foreground"
+                ? "bg-primary/10 text-primary"
                 : "text-muted-foreground hover:bg-muted hover:text-foreground",
             )}
           >
@@ -45,51 +51,68 @@ export function Navbar() {
   const { user, logout } = useAuth();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <div className="flex items-center gap-6">
-          <Link
-            href="/"
-            className="flex items-center gap-2 text-base font-bold text-foreground"
-          >
-            <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <BookOpen className="size-4" />
-            </span>
-            <span>{siteConfig.name}</span>
-          </Link>
-
-          <Suspense fallback={null}>
-            <NavLinks />
-          </Suspense>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
-
-          {user ? (
-            <div className="flex items-center gap-2">
-              <Badge variant="secondary" className="hidden gap-1 sm:inline-flex">
-                <Sparkles className="size-3 text-primary" />
-                {user.freeDiscussionCredits} اعتبار مکالمه
-              </Badge>
-              <div className="flex items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 py-1 text-xs font-medium">
-                <UserCircle2 className="size-4 text-primary" />
-                <span className="max-w-28 truncate">{user.fullName}</span>
-              </div>
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                onClick={logout}
-                aria-label="خروج از حساب"
-              >
-                <LogOut className="size-4 text-muted-foreground" />
-              </Button>
-            </div>
-          ) : (
-            <AuthDialog />
-          )}
+    <div className="sticky top-0 z-40">
+      <div className="bg-primary text-primary-foreground">
+        <div className="mx-auto flex max-w-6xl items-center justify-center gap-2.5 px-4 py-2 text-center text-xs font-medium sm:text-sm">
+          <Bell className="size-4 shrink-0" />
+          <span>
+            جشنواره یادگیری زبان شروع شد! تا ۳۰٪ تخفیف ویژه دوره‌های انگلیسی و
+            آلمانی + پیش‌نمایش رایگان جلسات اول
+          </span>
         </div>
       </div>
-    </header>
+
+      <header className="border-b border-border/80 bg-background/90 backdrop-blur-md">
+        <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+          <div className="flex items-center gap-7">
+            <Link
+              href="/"
+              className="group flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-foreground"
+            >
+              <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm transition-transform group-hover:scale-105">
+                <GraduationCap className="size-5" />
+              </span>
+              <span>
+                آکادمی <span className="text-primary">زبان</span>
+              </span>
+            </Link>
+
+            <Suspense fallback={null}>
+              <NavLinks />
+            </Suspense>
+          </div>
+
+          <div className="flex items-center gap-2.5">
+            <ThemeToggle />
+
+            {user ? (
+              <div className="flex items-center gap-2">
+                <Badge
+                  variant="secondary"
+                  className="hidden gap-1 px-2.5 py-1 sm:inline-flex"
+                >
+                  <Sparkles className="size-3 text-primary" />
+                  {user.freeDiscussionCredits} اعتبار مکالمه
+                </Badge>
+                <div className="flex items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-medium shadow-xs">
+                  <UserCircle2 className="size-4 text-primary" />
+                  <span className="max-w-28 truncate">{user.fullName}</span>
+                </div>
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  onClick={logout}
+                  aria-label="خروج از حساب"
+                >
+                  <LogOut className="size-4 text-muted-foreground" />
+                </Button>
+              </div>
+            ) : (
+              <AuthDialog />
+            )}
+          </div>
+        </div>
+      </header>
+    </div>
   );
 }
