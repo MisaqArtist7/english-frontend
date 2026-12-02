@@ -5,12 +5,19 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Bell,
+  BookOpen,
+  ClipboardCheck,
   GraduationCap,
+  Headphones,
   LayoutDashboard,
   LogIn,
   LogOut,
+  MessageSquare,
   Sparkles,
   UserCircle2,
+  Users,
+  Video,
+  type LucideIcon,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -19,26 +26,44 @@ import { getDefaultPanelPath, useAuth } from "@/features/auth";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "./theme-toggle";
 
+const NAV_ICONS: Record<string, LucideIcon> = {
+  "/courses": BookOpen,
+  "/live-classes": Video,
+  "/discussions": MessageSquare,
+  "/podcasts": Headphones,
+  "/placement-tests": ClipboardCheck,
+  "/instructors": Users,
+};
+
 function NavLinks() {
   const pathname = usePathname();
 
   return (
-    <nav className="hidden items-center gap-1 md:flex">
+    <nav className="hidden items-center gap-1 lg:flex">
       {siteConfig.navItems.map((item) => {
         const isActive = pathname.startsWith(item.href);
+        const Icon = NAV_ICONS[item.href];
 
         return (
           <Link
             key={item.href}
             href={item.href}
             className={cn(
-              "rounded-xl px-3.5 py-2 text-sm font-medium transition-all",
+              "inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-medium transition-all",
               isActive
-                ? "bg-primary/10 text-primary"
+                ? "bg-primary/12 text-primary shadow-2xs"
                 : "text-muted-foreground hover:bg-muted hover:text-foreground",
             )}
           >
-            {item.label}
+            {Icon && (
+              <Icon
+                className={cn(
+                  "size-4 shrink-0",
+                  isActive ? "text-primary" : "text-muted-foreground",
+                )}
+              />
+            )}
+            <span>{item.label}</span>
           </Link>
         );
       })}
@@ -69,10 +94,10 @@ export function Navbar() {
 
       <header className="border-b border-border bg-card/95 shadow-xs backdrop-blur-md">
         <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          <div className="flex items-center gap-7">
+          <div className="flex items-center gap-5">
             <Link
               href="/"
-              className="group flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-foreground"
+              className="group flex shrink-0 items-center gap-2.5 text-lg font-extrabold tracking-tight text-foreground"
             >
               <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm transition-transform group-hover:scale-105">
                 <GraduationCap className="size-5" />
@@ -87,30 +112,30 @@ export function Navbar() {
             </Suspense>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             <ThemeToggle />
 
             {user ? (
               <div className="flex items-center gap-2">
                 <Badge
                   variant="secondary"
-                  className="hidden gap-1 px-2.5 py-1 sm:inline-flex"
+                  className="hidden h-8 gap-1.5 px-3 text-xs xl:inline-flex"
                 >
-                  <Sparkles className="size-3 text-primary" />
-                  {user.freeDiscussionCredits} اعتبار مکالمه
+                  <Sparkles className="size-3.5 text-primary" />
+                  {user.freeDiscussionCredits} اعتبار
                 </Badge>
 
                 <Button
                   variant="outline"
                   size="sm"
                   render={<Link href={getDefaultPanelPath(user.roles)} />}
-                  className="gap-1.5"
+                  className="gap-2 px-4"
                 >
                   <LayoutDashboard className="size-4 text-primary" />
                   <span className="hidden sm:inline">پنل کاربری</span>
                 </Button>
 
-                <div className="hidden items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-medium shadow-xs md:flex">
+                <div className="hidden h-9 items-center gap-2 rounded-xl border border-border bg-muted/40 px-3.5 text-xs font-semibold md:flex">
                   <UserCircle2 className="size-4 text-primary" />
                   <span className="max-w-28 truncate">{user.fullName}</span>
                 </div>
@@ -126,9 +151,9 @@ export function Navbar() {
               </div>
             ) : (
               <Button
-                size="sm"
+                size="default"
                 render={<Link href="/auth/login" />}
-                className="gap-1.5"
+                className="gap-2 rounded-xl px-5 shadow-xs"
               >
                 <LogIn className="size-4" />
                 ورود / ثبت‌نام
