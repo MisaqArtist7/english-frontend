@@ -61,22 +61,8 @@ export function HomeHero({
   courses,
   instructors,
 }: {
-  courses: CourseSummary[  {
-    title: "مربی هوش مصنوعی (AI Tutor)",
-    description:
-      "تمرین مکالمه و Writing انگلیسی و آلمانی با اصلاح فوری غلط‌های گرامری به فارسی.",
-    href: "/ai-tutor",
-    icon: Bot,
-  },
-];
-  instructors: InstructorProfile[  {
-    title: "مربی هوش مصنوعی (AI Tutor)",
-    description:
-      "تمرین مکالمه و Writing انگلیسی و آلمانی با اصلاح فوری غلط‌های گرامری به فارسی.",
-    href: "/ai-tutor",
-    icon: Bot,
-  },
-];
+  courses: CourseSummary[];
+  instructors: InstructorProfile[];
 }) {
   return (
     <div className="space-y-20 pb-20">
