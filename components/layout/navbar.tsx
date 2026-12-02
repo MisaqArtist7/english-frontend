@@ -67,7 +67,7 @@ export function Navbar() {
         </div>
       </div>
 
-      <header className="border-b border-border/80 bg-background/90 backdrop-blur-md">
+      <header className="border-b border-border bg-card/95 shadow-xs backdrop-blur-md">
         <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-7">
             <Link
