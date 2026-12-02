@@ -3,11 +3,15 @@ export const siteConfig = {
   englishName: "Lingua Academy",
   description:
     "پلتفرم جامع آموزش زبان انگلیسی و آلمانی با اساتید تاییدشده، دوره‌های ویدیویی ساختاریافته، کلاس‌های آنلاین و جلسات مکالمه آزاد.",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   apiBaseUrl:
     process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:3001/api/v1",
   navItems: [
-    { label: "خانه", href: "/" },
-    { label: "دوره‌های ضبط‌شده", href: "/courses" },
+    { label: "دوره‌ها", href: "/courses" },
+    { label: "کلاس‌های آنلاین", href: "/live-classes" },
+    { label: "مکالمه آزاد", href: "/discussions" },
+    { label: "پادکست", href: "/podcasts" },
+    { label: "تعیین سطح", href: "/placement-tests" },
     { label: "اساتید", href: "/instructors" },
   ],
 } as const;

@@ -20,6 +20,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { CommentsSection } from "@/features/comments";
+import { CheckoutDialog } from "@/features/orders";
 import { formatToman } from "@/lib/api-client";
 import { LANGUAGE_LABELS } from "@/types/common";
 import type { CourseDetail as CourseDetailType } from "../types/course.types";
@@ -167,6 +169,8 @@ export function CourseDetail({ course }: { course: CourseDetailType }) {
               ))}
             </CardContent>
           </Card>
+
+          <CommentsSection commentableType="course" commentableId={course.id} />
         </div>
 
         <div className="space-y-4">
@@ -200,11 +204,18 @@ export function CourseDetail({ course }: { course: CourseDetailType }) {
             </CardContent>
 
             <CardFooter className="flex-col gap-2">
-              <Button className="w-full" disabled={course.isEnrolled}>
-                {course.isEnrolled
-                  ? "شما در این دوره ثبت‌نام کرده‌اید"
-                  : "ثبت‌نام و شروع یادگیری"}
-              </Button>
+              <CheckoutDialog
+                orderableType="course"
+                orderableId={course.id}
+                title={course.title}
+                price={course.finalPrice}
+                disabled={course.isEnrolled}
+                buttonLabel={
+                  course.isEnrolled
+                    ? "شما در این دوره ثبت‌نام کرده‌اید"
+                    : "ثبت‌نام و شروع یادگیری"
+                }
+              />
             </CardFooter>
           </Card>
         </div>

@@ -18,29 +18,33 @@ import { CourseCard, type CourseSummary } from "@/features/courses";
 import { InstructorCard, type InstructorProfile } from "@/features/instructors";
 import { HeroSearch } from "./hero-search";
 
-const UPCOMING_MODULES = [
+const PLATFORM_MODULES = [
   {
     title: "کلاس‌های آنلاین (گروهی و خصوصی)",
     description:
       "برنامه‌ریزی کلاسی منظم با ظرفیت مشخص، لینک جلسه آنلاین و پیگیری جلسات.",
+    href: "/live-classes",
     icon: Video,
   },
   {
     title: "جلسات مکالمه آزاد (Free Discussion)",
     description:
       "تمرین مکالمه گروهی با اساتید تاییدشده و امکان رزرو با اعتبار رایگان.",
+    href: "/discussions",
     icon: MessageSquare,
   },
   {
     title: "پادکست‌های آموزشی با متن کامل",
     description:
       "اپیزودهای صوتی انگلیسی و آلمانی همراه با متن کامل (Transcription) برای تقویت شنیداری.",
+    href: "/podcasts",
     icon: Headphones,
   },
   {
     title: "آزمون تعیین سطح هوشمند",
     description:
       "تعیین سطح خودکار از A1 تا C2 برای زبان انگلیسی و آلمانی و پیشنهاد مسیر یادگیری.",
+    href: "/placement-tests",
     icon: ClipboardCheck,
   },
 ];
@@ -191,39 +195,39 @@ export function HomeHero({
           <div className="flex items-center gap-2">
             <span className="h-5 w-1.5 rounded-full bg-primary" />
             <h2 className="text-xl font-extrabold sm:text-2xl">
-              امکانات در حال توسعه (به‌زودی)
+              سایر بخش‌های آموزشی پلتفرم
             </h2>
           </div>
           <p className="text-xs text-muted-foreground sm:text-sm">
-            بخش‌های بعدی پلتفرم همگام با تکمیل سرویس‌های بکند فعال خواهند شد.
+            از کلاس‌های زنده و مکالمه آزاد تا پادکست با متن کامل و آزمون تعیین
+            سطح CEFR
           </p>
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {UPCOMING_MODULES.map((item) => {
+          {PLATFORM_MODULES.map((item) => {
             const Icon = item.icon;
             return (
-              <Card
-                key={item.title}
-                className="group border-border/80 bg-card transition-all duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-md"
-              >
-                <CardHeader className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="flex size-11 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                      <Icon className="size-5" />
-                    </span>
-                    <Badge variant="secondary">به‌زودی</Badge>
-                  </div>
-                  <CardTitle className="text-sm font-bold leading-snug">
-                    {item.title}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-xs leading-6 text-muted-foreground">
-                    {item.description}
-                  </p>
-                </CardContent>
-              </Card>
+              <Link key={item.title} href={item.href} className="block">
+                <Card className="group h-full border-border/80 bg-card transition-all duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-md">
+                  <CardHeader className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="flex size-11 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                        <Icon className="size-5" />
+                      </span>
+                      <Badge className="bg-primary/12 text-primary">فعال</Badge>
+                    </div>
+                    <CardTitle className="text-sm font-bold leading-snug group-hover:text-primary">
+                      {item.title}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-xs leading-6 text-muted-foreground">
+                      {item.description}
+                    </p>
+                  </CardContent>
+                </Card>
+              </Link>
             );
           })}
         </div>

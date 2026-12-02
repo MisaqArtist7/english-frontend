@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import {
   Bell,
   GraduationCap,
+  LayoutDashboard,
   LogOut,
   Sparkles,
   UserCircle2,
@@ -23,10 +24,7 @@ function NavLinks() {
   return (
     <nav className="hidden items-center gap-1 md:flex">
       {siteConfig.navItems.map((item) => {
-        const isActive =
-          item.href === "/"
-            ? pathname === "/"
-            : pathname.startsWith(item.href);
+        const isActive = pathname.startsWith(item.href);
 
         return (
           <Link
@@ -82,8 +80,18 @@ export function Navbar() {
             </Suspense>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <ThemeToggle />
+
+            <Button
+              variant="outline"
+              size="sm"
+              render={<Link href="/panel/student" />}
+              className="gap-1.5"
+            >
+              <LayoutDashboard className="size-4 text-primary" />
+              <span className="hidden sm:inline">پنل‌ها</span>
+            </Button>
 
             {user ? (
               <div className="flex items-center gap-2">
