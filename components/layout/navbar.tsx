@@ -41,7 +41,7 @@ function NavLinks() {
   const pathname = usePathname();
 
   return (
-    <nav className="hidden items-center gap-1 lg:flex">
+    <nav className="hidden items-center gap-0.5 lg:flex">
       {siteConfig.navItems.map((item) => {
         const isActive = pathname.startsWith(item.href);
         const Icon = NAV_ICONS[item.href];
@@ -51,7 +51,7 @@ function NavLinks() {
             key={item.href}
             href={item.href}
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-medium transition-all",
+              "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 py-2 text-xs font-medium transition-all xl:px-3 xl:text-sm",
               isActive
                 ? "bg-primary/12 text-primary shadow-2xs"
                 : "text-muted-foreground hover:bg-muted hover:text-foreground",

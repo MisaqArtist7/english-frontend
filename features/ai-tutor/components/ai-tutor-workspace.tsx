@@ -396,8 +396,19 @@ export function AiTutorWorkspace() {
 
                 {error && (
                   <div className="mx-4 mb-2 rounded-xl border border-destructive/30 bg-destructive/10 px-3.5 py-2.5 text-xs text-destructive">
-                    {error.message ||
-                      "خطایی در ارتباط با سرویس هوش مصنوعی رخ داد. لطفاً بررسی کنید کلید AI_API_KEY در بکند تنظیم شده باشد."}
+                    {(() => {
+                      try {
+                        const parsed = JSON.parse(error.message) as {
+                          message?: string;
+                        };
+                        return parsed.message ?? error.message;
+                      } catch {
+                        return (
+                          error.message ||
+                          "خطایی در ارتباط با سرویس هوش مصنوعی رخ داد."
+                        );
+                      }
+                    })()}
                   </div>
                 )}
 
