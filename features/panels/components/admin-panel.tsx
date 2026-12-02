@@ -33,57 +33,12 @@ import { ApiError, apiRequest, formatToman } from "@/lib/api-client";
 
 type AdminTab = "orders" | "coupons" | "comments" | "instructors";
 
-const DEMO_ADMIN_ORDERS: OrderItem[] = [
-  {
-    id: 205,
-    userId: 7,
-    orderableType: "course",
-    orderableId: 1,
-    originalAmount: 1500000,
-    discountAmount: 450000,
-    finalAmount: 1050000,
-    paymentMethod: "card_to_card",
-    receiptImageUrl: "https://cdn.example.com/receipt-205.jpg",
-    status: "pending_approval",
-    adminNote: null,
-    paidAt: null,
-    createdAt: "2026-12-02T15:00:00.000Z",
-    user: { id: 7, fullName: "رضا محمدی", phone: "09121112233" },
-  },
-];
-
-const DEMO_ADMIN_COUPONS: CouponItem[] = [
-  {
-    id: 1,
-    code: "WELCOME20",
-    discountType: "percentage",
-    discountValue: 20,
-    maxUses: 100,
-    usedCount: 14,
-    expiresAt: "2027-01-01T00:00:00.000Z",
-    isActive: true,
-  },
-];
-
-const DEMO_ADMIN_COMMENTS: CommentItem[] = [
-  {
-    id: 301,
-    body: "سلام، آیا برای سطح B1 هم این دوره مناسب است؟",
-    commentableType: "course",
-    commentableId: 1,
-    parentId: null,
-    isApproved: false,
-    createdAt: "2026-12-02T14:20:00.000Z",
-    user: { id: 9, fullName: "زهرا کریمی", avatarUrl: null },
-  },
-];
-
 export function AdminPanel() {
   const { token } = useAuth();
   const [tab, setTab] = useState<AdminTab>("orders");
-  const [orders, setOrders] = useState<OrderItem[]>(DEMO_ADMIN_ORDERS);
-  const [coupons, setCoupons] = useState<CouponItem[]>(DEMO_ADMIN_COUPONS);
-  const [comments, setComments] = useState<CommentItem[]>(DEMO_ADMIN_COMMENTS);
+  const [orders, setOrders] = useState<OrderItem[]>([]);
+  const [coupons, setCoupons] = useState<CouponItem[]>([]);
+  const [comments, setComments] = useState<CommentItem[]>([]);
   const [adminNotes, setAdminNotes] = useState<Record<number, string>>({});
   const [feedback, setFeedback] = useState<string | null>(null);
 
@@ -125,13 +80,7 @@ export function AdminPanel() {
     setFeedback(null);
     const note =
       adminNotes[orderId] ?? (decision === "paid" ? "تایید شد" : "فیش نامعتبر");
-    if (!token) {
-      setOrders((prev) => prev.filter((o) => o.id !== orderId));
-      setFeedback(
-        `سفارش #${orderId} در حالت پیش‌نمایش ${decision === "paid" ? "تایید" : "رد"} شد.`,
-      );
-      return;
-    }
+    if (!token) return;
     try {
       await reviewOrder(orderId, decision, note, token);
       setOrders((prev) => prev.filter((o) => o.id !== orderId));
@@ -150,22 +99,7 @@ export function AdminPanel() {
   async function handleCreateCoupon(e: FormEvent) {
     e.preventDefault();
     setFeedback(null);
-    if (!token) {
-      const demo: CouponItem = {
-        id: Date.now(),
-        code: couponCode.toUpperCase(),
-        discountType,
-        discountValue: Number(discountValue),
-        maxUses: Number(maxUses) || null,
-        usedCount: 0,
-        expiresAt: null,
-        isActive: true,
-      };
-      setCoupons((prev) => [demo, ...prev]);
-      setCouponCode("");
-      setFeedback("کد تخفیف در حالت پیش‌نمایش اضافه شد.");
-      return;
-    }
+    if (!token) return;
     try {
       const created = await createCoupon(token, {
         code: couponCode.trim().toUpperCase(),
@@ -185,11 +119,7 @@ export function AdminPanel() {
 
   async function handleApproveComment(id: number) {
     setFeedback(null);
-    if (!token) {
-      setComments((prev) => prev.filter((c) => c.id !== id));
-      setFeedback("دیدگاه در حالت پیش‌نمایش تایید شد.");
-      return;
-    }
+    if (!token) return;
     try {
       await approveComment(id, token);
       setComments((prev) => prev.filter((c) => c.id !== id));
@@ -203,11 +133,7 @@ export function AdminPanel() {
 
   async function handleDeleteComment(id: number) {
     setFeedback(null);
-    if (!token) {
-      setComments((prev) => prev.filter((c) => c.id !== id));
-      setFeedback("دیدگاه حذف شد.");
-      return;
-    }
+    if (!token) return;
     try {
       await deleteComment(id, token);
       setComments((prev) => prev.filter((c) => c.id !== id));
@@ -222,12 +148,7 @@ export function AdminPanel() {
   async function handleVerifyInstructor(isVerified: boolean) {
     setFeedback(null);
     if (!instructorId.trim()) return;
-    if (!token) {
-      setFeedback(
-        `درخواست ${isVerified ? "تایید" : "لغو تایید"} استاد #${instructorId} در حالت پیش‌نمایش ثبت شد.`,
-      );
-      return;
-    }
+    if (!token) return;
     try {
       await apiRequest(`/instructors/${instructorId.trim()}/verify`, {
         method: "PATCH",

@@ -2,11 +2,12 @@
 
 import { Suspense } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Bell,
   GraduationCap,
   LayoutDashboard,
+  LogIn,
   LogOut,
   Sparkles,
   UserCircle2,
@@ -14,7 +15,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
-import { AuthDialog, useAuth } from "@/features/auth";
+import { getDefaultPanelPath, useAuth } from "@/features/auth";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -46,7 +47,13 @@ function NavLinks() {
 }
 
 export function Navbar() {
+  const router = useRouter();
   const { user, logout } = useAuth();
+
+  function handleLogout() {
+    logout();
+    router.push("/auth/login");
+  }
 
   return (
     <div className="sticky top-0 z-40">
@@ -83,16 +90,6 @@ export function Navbar() {
           <div className="flex items-center gap-2">
             <ThemeToggle />
 
-            <Button
-              variant="outline"
-              size="sm"
-              render={<Link href="/panel/student" />}
-              className="gap-1.5"
-            >
-              <LayoutDashboard className="size-4 text-primary" />
-              <span className="hidden sm:inline">پنل‌ها</span>
-            </Button>
-
             {user ? (
               <div className="flex items-center gap-2">
                 <Badge
@@ -102,21 +99,40 @@ export function Navbar() {
                   <Sparkles className="size-3 text-primary" />
                   {user.freeDiscussionCredits} اعتبار مکالمه
                 </Badge>
-                <div className="flex items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-medium shadow-xs">
+
+                <Button
+                  variant="outline"
+                  size="sm"
+                  render={<Link href={getDefaultPanelPath(user.roles)} />}
+                  className="gap-1.5"
+                >
+                  <LayoutDashboard className="size-4 text-primary" />
+                  <span className="hidden sm:inline">پنل کاربری</span>
+                </Button>
+
+                <div className="hidden items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-medium shadow-xs md:flex">
                   <UserCircle2 className="size-4 text-primary" />
                   <span className="max-w-28 truncate">{user.fullName}</span>
                 </div>
+
                 <Button
                   variant="ghost"
                   size="icon-sm"
-                  onClick={logout}
+                  onClick={handleLogout}
                   aria-label="خروج از حساب"
                 >
                   <LogOut className="size-4 text-muted-foreground" />
                 </Button>
               </div>
             ) : (
-              <AuthDialog />
+              <Button
+                size="sm"
+                render={<Link href="/auth/login" />}
+                className="gap-1.5"
+              >
+                <LogIn className="size-4" />
+                ورود / ثبت‌نام
+              </Button>
             )}
           </div>
         </div>

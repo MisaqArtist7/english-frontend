@@ -1,21 +1,33 @@
 "use client";
 
-import { Suspense, type ReactNode } from "react";
+import { Suspense, useEffect, type ReactNode } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   BookOpen,
   GraduationCap,
-  LayoutDashboard,
   ShieldCheck,
   Sparkles,
   UserCircle2,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { useAuth } from "@/features/auth";
+import {
+  getDefaultPanelPath,
+  hasRole,
+  useAuth,
+  type RoleName,
+} from "@/features/auth";
 import { cn } from "@/lib/utils";
 
-const PANEL_LINKS = [
+interface PanelNavItem {
+  href: string;
+  label: string;
+  description: string;
+  icon: typeof BookOpen;
+  allowedRoles?: RoleName[];
+}
+
+const PANEL_LINKS: PanelNavItem[] = [
   {
     href: "/panel/student",
     label: "پنل دانشجو",
@@ -27,21 +39,50 @@ const PANEL_LINKS = [
     label: "پنل استاد",
     description: "مدیریت دوره، کلاس زنده، دیسکاشن و پادکست",
     icon: GraduationCap,
+    allowedRoles: ["instructor", "admin"],
   },
   {
     href: "/panel/admin",
     label: "پنل مدیریت (ادمین)",
     description: "تایید فیش‌ها، کوپن‌ها، دیدگاه‌ها و اساتید",
     icon: ShieldCheck,
+    allowedRoles: ["admin"],
   },
 ];
 
-function PanelSidebarNav() {
+const ROLE_LABELS: Record<RoleName, string> = {
+  student: "دانشجو",
+  instructor: "استاد",
+  admin: "ادمین",
+};
+
+function PanelGuardAndNav({ roles }: { roles: RoleName[] }) {
   const pathname = usePathname();
+  const router = useRouter();
+
+  const isAdmin = hasRole(roles, "admin");
+  const isInstructor = hasRole(roles, "instructor");
+
+  useEffect(() => {
+    if (pathname.startsWith("/panel/admin") && !isAdmin) {
+      router.replace(getDefaultPanelPath(roles));
+    } else if (
+      pathname.startsWith("/panel/instructor") &&
+      !isInstructor &&
+      !isAdmin
+    ) {
+      router.replace(getDefaultPanelPath(roles));
+    }
+  }, [pathname, isAdmin, isInstructor, roles, router]);
+
+  const visibleLinks = PANEL_LINKS.filter((item) => {
+    if (!item.allowedRoles) return true;
+    return item.allowedRoles.some((r) => roles.includes(r));
+  });
 
   return (
     <nav className="space-y-1.5">
-      {PANEL_LINKS.map((item) => {
+      {visibleLinks.map((item) => {
         const Icon = item.icon;
         const active = pathname.startsWith(item.href);
 
@@ -80,7 +121,22 @@ function PanelSidebarNav() {
 }
 
 export function PanelShell({ children }: { children: ReactNode }) {
-  const { user } = useAuth();
+  const router = useRouter();
+  const { user, isLoading } = useAuth();
+
+  useEffect(() => {
+    if (!isLoading && !user) {
+      router.replace("/auth/login");
+    }
+  }, [isLoading, user, router]);
+
+  if (isLoading || !user) {
+    return (
+      <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6">
+        <div className="h-72 animate-pulse rounded-2xl border border-border bg-muted/40" />
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto grid w-full max-w-7xl gap-6 px-4 py-8 sm:px-6 lg:grid-cols-12">
@@ -92,38 +148,29 @@ export function PanelShell({ children }: { children: ReactNode }) {
             </span>
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-bold text-foreground">
-                {user ? user.fullName : "حالت پیش‌نمایش پنل"}
+                {user.fullName}
               </p>
               <p className="truncate font-mono text-xs text-muted-foreground">
-                {user ? user.phone : "برای اتصال زنده وارد شوید"}
+                {user.phone}
               </p>
             </div>
           </div>
 
           <div className="mt-3 flex flex-wrap gap-1.5 border-t border-border pt-3">
-            {user ? (
-              <>
-                {user.roles.map((role) => (
-                  <Badge key={role} variant="secondary" className="font-mono">
-                    {role}
-                  </Badge>
-                ))}
-                <Badge variant="outline" className="gap-1">
-                  <Sparkles className="size-3 text-primary" />
-                  {user.freeDiscussionCredits} اعتبار
-                </Badge>
-              </>
-            ) : (
-              <Badge variant="outline" className="gap-1 text-[11px]">
-                <LayoutDashboard className="size-3 text-primary" />
-                همه ۳ پنل در دسترس برای بررسی
+            {user.roles.map((role) => (
+              <Badge key={role} variant="secondary">
+                {ROLE_LABELS[role] ?? role}
               </Badge>
-            )}
+            ))}
+            <Badge variant="outline" className="gap-1">
+              <Sparkles className="size-3 text-primary" />
+              {user.freeDiscussionCredits} اعتبار
+            </Badge>
           </div>
         </div>
 
         <Suspense fallback={null}>
-          <PanelSidebarNav />
+          <PanelGuardAndNav roles={user.roles} />
         </Suspense>
       </aside>
 

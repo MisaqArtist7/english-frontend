@@ -47,65 +47,13 @@ const ORDER_STATUS_LABEL: Record<OrderItem["status"], string> = {
   rejected: "رد شده",
 };
 
-const DEMO_STUDENT_ORDERS: OrderItem[] = [
-  {
-    id: 104,
-    userId: 1,
-    orderableType: "course",
-    orderableId: 1,
-    originalAmount: 1500000,
-    discountAmount: 450000,
-    finalAmount: 1050000,
-    paymentMethod: "card_to_card",
-    receiptImageUrl: null,
-    status: "pending",
-    adminNote: null,
-    paidAt: null,
-    createdAt: "2026-12-02T10:00:00.000Z",
-  },
-  {
-    id: 101,
-    userId: 1,
-    orderableType: "live_class",
-    orderableId: 1,
-    originalAmount: 3200000,
-    discountAmount: 640000,
-    finalAmount: 2560000,
-    paymentMethod: "card_to_card",
-    receiptImageUrl: "https://cdn.example.com/receipt-101.jpg",
-    status: "paid",
-    adminNote: "تایید شد",
-    paidAt: "2026-11-29T14:00:00.000Z",
-    createdAt: "2026-11-29T12:00:00.000Z",
-  },
-];
-
-const DEMO_STUDENT_ATTEMPTS: PlacementAttempt[] = [
-  {
-    id: 1,
-    testId: 1,
-    score: 18,
-    maxScore: 20,
-    determinedLevel: "B2",
-    completedAt: "2026-11-30T15:00:00.000Z",
-    test: {
-      id: 1,
-      title: "آزمون تعیین سطح جامع زبان انگلیسی (CEFR)",
-      slug: "general-english-placement",
-      language: "english",
-    },
-  },
-];
-
 export function StudentPanel() {
   const { user, token } = useAuth();
   const [tab, setTab] = useState<StudentTab>("learning");
   const [liveClasses, setLiveClasses] = useState<LiveClassItem[]>([]);
   const [bookings, setBookings] = useState<DiscussionBookingItem[]>([]);
-  const [orders, setOrders] = useState<OrderItem[]>(DEMO_STUDENT_ORDERS);
-  const [attempts, setAttempts] = useState<PlacementAttempt[]>(
-    DEMO_STUDENT_ATTEMPTS,
-  );
+  const [orders, setOrders] = useState<OrderItem[]>([]);
+  const [attempts, setAttempts] = useState<PlacementAttempt[]>([]);
   const [receiptInputs, setReceiptInputs] = useState<Record<number, string>>(
     {},
   );
@@ -147,17 +95,7 @@ export function StudentPanel() {
       setFeedback("لینک تصویر فیش را وارد کنید.");
       return;
     }
-    if (!token) {
-      setOrders((prev) =>
-        prev.map((o) =>
-          o.id === orderId
-            ? { ...o, receiptImageUrl: url, status: "pending_approval" }
-            : o,
-        ),
-      );
-      setFeedback("فیش در حالت پیش‌نمایش ثبت شد (وضعیت: در انتظار تایید ادمین).");
-      return;
-    }
+    if (!token) return;
     try {
       const updated = await submitOrderReceipt(orderId, url, token);
       setOrders((prev) => prev.map((o) => (o.id === orderId ? updated : o)));
@@ -246,7 +184,7 @@ export function StudentPanel() {
             <div>
               <p className="text-xs text-muted-foreground">اعتبار مکالمه آزاد</p>
               <p className="mt-1 text-2xl font-extrabold text-primary">
-                {user?.freeDiscussionCredits ?? 2}
+                {user?.freeDiscussionCredits ?? 0}
               </p>
             </div>
             <Sparkles className="size-8 text-primary/70" />
