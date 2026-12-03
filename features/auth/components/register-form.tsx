@@ -101,7 +101,7 @@ export function RegisterForm() {
   }
 
   return (
-    <Card className="w-full max-w-md border-border/80 shadow-lg">
+    <Card className="w-full max-w-md border-border/80 border-t-4 border-t-primary shadow-lg">
       <CardHeader className="items-center space-y-4 text-center">
         <div className="mx-auto flex size-16 items-center justify-center rounded-2xl bg-primary/12 text-primary shadow-2xs">
           <UserPlus className="size-8" />
