@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowLeft, Phone, User, UserPlus } from "lucide-react";
+import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -17,10 +19,12 @@ import { Input } from "@/components/ui/input";
 import { ApiError } from "@/lib/api-client";
 import { useAuth } from "../hooks/use-auth";
 import { getDefaultPanelPath } from "../lib/role-routing";
+import {
+  registerSchema,
+  type RegisterFormValues,
+} from "../schemas/auth.schema";
 import { requestOtp, verifyOtp } from "../services/auth.service";
 import { AUTH_FLOW_STORAGE_KEY } from "./login-form";
-
-const PHONE_REGEX = /^09\d{9}$/;
 
 export function RegisterForm() {
   const router = useRouter();
@@ -30,10 +34,18 @@ export function RegisterForm() {
   const initialPhone = searchParams.get("phone") ?? "";
   const pendingCode = searchParams.get("code") ?? "";
 
-  const [phone, setPhone] = useState(initialPhone);
-  const [fullName, setFullName] = useState("");
-  const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const {
+    register,
+    handleSubmit,
+    setError,
+    formState: { errors, isSubmitting },
+  } = useForm<RegisterFormValues>({
+    resolver: zodResolver(registerSchema),
+    defaultValues: {
+      fullName: "",
+      phone: initialPhone,
+    },
+  });
 
   useEffect(() => {
     if (!isLoading && user) {
@@ -41,32 +53,15 @@ export function RegisterForm() {
     }
   }, [isLoading, user, router]);
 
-  async function handleSubmit(e: FormEvent) {
-    e.preventDefault();
-    setError(null);
-
-    const normalizedPhone = phone.trim();
-    const normalizedName = fullName.trim();
-
-    if (!PHONE_REGEX.test(normalizedPhone)) {
-      setError("شماره موبایل باید ۱۱ رقم و با ۰۹ شروع شود.");
-      return;
-    }
-
-    if (normalizedName.length < 2) {
-      setError("نام و نام خانوادگی خود را کامل وارد کنید.");
-      return;
-    }
-
-    setSubmitting(true);
+  async function onSubmit(values: RegisterFormValues) {
     try {
       // If redirected from /auth/verify with an unconsumed valid OTP, complete verification directly!
-      if (pendingCode.length === 6 && normalizedPhone === initialPhone) {
+      if (pendingCode.length === 6 && values.phone === initialPhone) {
         try {
           const verified = await verifyOtp({
-            phone: normalizedPhone,
+            phone: values.phone,
             code: pendingCode,
-            fullName: normalizedName,
+            fullName: values.fullName,
           });
           window.sessionStorage.removeItem(AUTH_FLOW_STORAGE_KEY);
           setSession(verified.accessToken, verified.user);
@@ -77,36 +72,41 @@ export function RegisterForm() {
         }
       }
 
-      const res = await requestOtp({ phone: normalizedPhone });
+      const res = await requestOtp({ phone: values.phone });
       window.sessionStorage.setItem(
         AUTH_FLOW_STORAGE_KEY,
         JSON.stringify({
-          phone: normalizedPhone,
-          fullName: normalizedName,
+          phone: values.phone,
+          fullName: values.fullName,
           devCode: res.devCode ?? null,
           expiresInSeconds: res.expiresInSeconds,
-          requestedAt: Date.now(),
         }),
       );
-      router.push(`/auth/verify?phone=${encodeURIComponent(normalizedPhone)}`);
+      router.push(`/auth/verify?phone=${encodeURIComponent(values.phone)}`);
     } catch (err) {
-      setError(
-        err instanceof ApiError
-          ? err.message
-          : "خطا در ثبت‌نام. لطفاً دوباره تلاش کنید.",
-      );
-    } finally {
-      setSubmitting(false);
+      if (err instanceof ApiError) {
+        if (err.errors?.phone?.[0]) {
+          setError("phone", { message: err.errors.phone[0] });
+        } else if (err.errors?.fullName?.[0]) {
+          setError("fullName", { message: err.errors.fullName[0] });
+        } else {
+          setError("root", { message: err.message });
+        }
+      } else {
+        setError("root", {
+          message: "خطا در ثبت‌نام. لطفاً دوباره تلاش کنید.",
+        });
+      }
     }
   }
 
   return (
     <Card className="w-full max-w-md border-border/80 shadow-lg">
-      <CardHeader className="space-y-3 text-right">
-        <div className="inline-flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-          <UserPlus className="size-6" />
+      <CardHeader className="items-center space-y-4 text-center">
+        <div className="mx-auto flex size-16 items-center justify-center rounded-2xl bg-primary/12 text-primary shadow-2xs">
+          <UserPlus className="size-8" />
         </div>
-        <div className="space-y-1">
+        <div className="space-y-1.5">
           <CardTitle className="text-xl font-extrabold">
             ثبت‌نام کاربر جدید
           </CardTitle>
@@ -119,11 +119,11 @@ export function RegisterForm() {
       </CardHeader>
 
       <CardContent>
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="space-y-2">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
+          <div>
             <label
               htmlFor="register-fullname"
-              className="text-xs font-medium text-muted-foreground"
+              className="mb-2.5 block text-xs font-semibold text-muted-foreground"
             >
               نام و نام خانوادگی
             </label>
@@ -133,17 +133,22 @@ export function RegisterForm() {
                 id="register-fullname"
                 autoFocus
                 placeholder="مثلاً: علی احمدی"
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
+                aria-invalid={Boolean(errors.fullName)}
+                {...register("fullName")}
                 className="h-11 pr-10"
               />
             </div>
+            {errors.fullName && (
+              <p className="mt-1.5 text-xs text-destructive">
+                {errors.fullName.message}
+              </p>
+            )}
           </div>
 
-          <div className="space-y-2">
+          <div>
             <label
               htmlFor="register-phone"
-              className="text-xs font-medium text-muted-foreground"
+              className="mb-2.5 block text-xs font-semibold text-muted-foreground"
             >
               شماره موبایل
             </label>
@@ -155,16 +160,21 @@ export function RegisterForm() {
                 inputMode="numeric"
                 maxLength={11}
                 placeholder="09123456789"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
+                aria-invalid={Boolean(errors.phone)}
+                {...register("phone")}
                 className="h-11 pr-10 text-left font-mono text-base"
               />
             </div>
+            {errors.phone && (
+              <p className="mt-1.5 text-xs text-destructive">
+                {errors.phone.message}
+              </p>
+            )}
           </div>
 
-          {error && (
+          {errors.root && (
             <p className="rounded-xl bg-destructive/10 px-3.5 py-2.5 text-xs text-destructive">
-              {error}
+              {errors.root.message}
             </p>
           )}
 
@@ -172,9 +182,9 @@ export function RegisterForm() {
             type="submit"
             size="lg"
             className="w-full gap-2"
-            disabled={submitting}
+            disabled={isSubmitting}
           >
-            {submitting
+            {isSubmitting
               ? "در حال پردازش..."
               : pendingCode
                 ? "تکمیل ثبت‌نام و ورود به پنل"
