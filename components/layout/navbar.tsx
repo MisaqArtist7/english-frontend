@@ -126,6 +126,9 @@ export function Navbar() {
                   <span className="flex size-7 items-center justify-center rounded-lg bg-primary/12 text-primary">
                     <UserRound className="size-4" />
                   </span>
+                  <span className="hidden max-w-28 truncate text-xs font-semibold sm:inline">
+                    {user.fullName}
+                  </span>
                   <ChevronDown
                     className={cn(
                       "size-3.5 text-muted-foreground transition-transform duration-200",
