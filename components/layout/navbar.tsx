@@ -1,12 +1,12 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Bell,
   BookOpen,
-  Bot,
+  ChevronDown,
   ClipboardCheck,
   Headphones,
   LayoutDashboard,
@@ -14,7 +14,7 @@ import {
   LogOut,
   MessageSquare,
   Sparkles,
-  UserCircle2,
+  UserRound,
   Users,
   Video,
   type LucideIcon,
@@ -33,7 +33,6 @@ const NAV_ICONS: Record<string, LucideIcon> = {
   "/discussions": MessageSquare,
   "/podcasts": Headphones,
   "/placement-tests": ClipboardCheck,
-  "/ai-tutor": Bot,
   "/instructors": Users,
 };
 
@@ -41,7 +40,7 @@ function NavLinks() {
   const pathname = usePathname();
 
   return (
-    <nav className="hidden items-center gap-0.5 lg:flex">
+    <nav className="hidden items-center gap-1 lg:flex">
       {siteConfig.navItems.map((item) => {
         const isActive = pathname.startsWith(item.href);
         const Icon = NAV_ICONS[item.href];
@@ -51,7 +50,7 @@ function NavLinks() {
             key={item.href}
             href={item.href}
             className={cn(
-              "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 py-2 text-xs font-medium transition-all xl:px-3 xl:text-sm",
+              "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-medium transition-all xl:px-3.5 xl:text-sm",
               isActive
                 ? "bg-primary/12 text-primary shadow-2xs"
                 : "text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -76,8 +75,10 @@ function NavLinks() {
 export function Navbar() {
   const router = useRouter();
   const { user, logout } = useAuth();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   function handleLogout() {
+    setMenuOpen(false);
     logout();
     router.push("/auth/login");
   }
@@ -96,7 +97,7 @@ export function Navbar() {
 
       <header className="border-b border-border bg-card/95 shadow-xs backdrop-blur-md">
         <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-6">
             <Link href="/" aria-label="صفحه اصلی وکالین">
               <BrandLogo />
             </Link>
@@ -106,42 +107,82 @@ export function Navbar() {
             </Suspense>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-3">
             <ThemeToggle />
 
             {user ? (
-              <div className="flex items-center gap-2">
-                <Badge
-                  variant="secondary"
-                  className="hidden h-8 gap-1.5 px-3 text-xs xl:inline-flex"
+              <div
+                className="relative"
+                onMouseEnter={() => setMenuOpen(true)}
+                onMouseLeave={() => setMenuOpen(false)}
+              >
+                <button
+                  type="button"
+                  onClick={() => setMenuOpen((prev) => !prev)}
+                  aria-expanded={menuOpen}
+                  aria-label="منوی حساب کاربری"
+                  className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-muted/40 px-3 text-foreground transition-all hover:border-primary/40 hover:bg-muted"
                 >
-                  <Sparkles className="size-3.5 text-primary" />
-                  {user.freeDiscussionCredits} اعتبار
-                </Badge>
+                  <span className="flex size-7 items-center justify-center rounded-lg bg-primary/12 text-primary">
+                    <UserRound className="size-4" />
+                  </span>
+                  <ChevronDown
+                    className={cn(
+                      "size-3.5 text-muted-foreground transition-transform duration-200",
+                      menuOpen && "rotate-180",
+                    )}
+                  />
+                </button>
 
-                <Button
-                  variant="outline"
-                  size="sm"
-                  render={<Link href={getDefaultPanelPath(user.roles)} />}
-                  className="gap-2 px-4"
+                {/* Hover bridge + dropdown panel */}
+                <div
+                  className={cn(
+                    "absolute left-0 top-full z-50 w-64 pt-2 transition-all duration-200",
+                    menuOpen
+                      ? "pointer-events-auto translate-y-0 opacity-100"
+                      : "pointer-events-none -translate-y-1 opacity-0",
+                  )}
                 >
-                  <LayoutDashboard className="size-4 text-primary" />
-                  <span className="hidden sm:inline">پنل کاربری</span>
-                </Button>
+                  <div className="overflow-hidden rounded-2xl border border-border bg-popover text-popover-foreground shadow-xl">
+                    <div className="border-b border-border bg-muted/30 p-3.5">
+                      <p className="truncate text-sm font-bold text-foreground">
+                        {user.fullName}
+                      </p>
+                      <p className="mt-0.5 font-mono text-xs text-muted-foreground">
+                        {user.phone}
+                      </p>
+                      <div className="mt-2.5 flex items-center justify-between rounded-xl bg-primary/10 px-3 py-1.5 text-xs">
+                        <span className="flex items-center gap-1.5 font-medium text-foreground">
+                          <Sparkles className="size-3.5 text-primary" />
+                          اعتبار مکالمه آزاد
+                        </span>
+                        <Badge className="font-mono">
+                          {user.freeDiscussionCredits}
+                        </Badge>
+                      </div>
+                    </div>
 
-                <div className="hidden h-9 items-center gap-2 rounded-xl border border-border bg-muted/40 px-3.5 text-xs font-semibold md:flex">
-                  <UserCircle2 className="size-4 text-primary" />
-                  <span className="max-w-28 truncate">{user.fullName}</span>
+                    <div className="space-y-1 p-2">
+                      <Link
+                        href={getDefaultPanelPath(user.roles)}
+                        onClick={() => setMenuOpen(false)}
+                        className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-semibold text-foreground transition-colors hover:bg-muted"
+                      >
+                        <LayoutDashboard className="size-4 text-primary" />
+                        <span>ورود به پنل کاربری</span>
+                      </Link>
+
+                      <button
+                        type="button"
+                        onClick={handleLogout}
+                        className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-semibold text-destructive transition-colors hover:bg-destructive/10"
+                      >
+                        <LogOut className="size-4" />
+                        <span>خروج از حساب</span>
+                      </button>
+                    </div>
+                  </div>
                 </div>
-
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  onClick={handleLogout}
-                  aria-label="خروج از حساب"
-                >
-                  <LogOut className="size-4 text-muted-foreground" />
-                </Button>
               </div>
             ) : (
               <Button
