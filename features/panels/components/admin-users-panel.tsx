@@ -57,10 +57,45 @@ export function AdminUsersPanel() {
     message: string;
   } | null>(null);
 
-  async function loadUsers(activeToken: string) {
+  useEffect(() => {
+    let active = true;
+    if (!token) return;
+
+    getAdminUsers(token)
+      .then((list) => {
+        if (!active) return;
+        setUsers(list);
+        const initialDrafts: Record<number, RoleName> = {};
+        for (const item of list) {
+          initialDrafts[item.id] = getPrimaryRole(item.roles);
+        }
+        setDraftRoles(initialDrafts);
+      })
+      .catch((err: unknown) => {
+        if (!active) return;
+        setFeedback({
+          type: "error",
+          message:
+            err instanceof ApiError
+              ? err.message
+              : "خطا در دریافت لیست کاربران.",
+        });
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [token]);
+
+  async function handleRefresh() {
+    if (!token) return;
     setLoading(true);
+    setFeedback(null);
     try {
-      const list = await getAdminUsers(activeToken);
+      const list = await getAdminUsers(token);
       setUsers(list);
       const initialDrafts: Record<number, RoleName> = {};
       for (const item of list) {
@@ -79,11 +114,6 @@ export function AdminUsersPanel() {
       setLoading(false);
     }
   }
-
-  useEffect(() => {
-    if (!token) return;
-    void loadUsers(token);
-  }, [token]);
 
   const counts = useMemo(() => {
     let student = 0;
@@ -166,7 +196,7 @@ export function AdminUsersPanel() {
           size="sm"
           variant="outline"
           disabled={loading || !token}
-          onClick={() => token && void loadUsers(token)}
+          onClick={() => void handleRefresh()}
           className="gap-1.5"
         >
           <RefreshCw className={`size-4 ${loading ? "animate-spin" : ""}`} />
