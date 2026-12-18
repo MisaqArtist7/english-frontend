@@ -9,11 +9,13 @@ import {
   ShieldCheck,
   Sparkles,
   UserCircle2,
+  Users,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import {
   getDefaultPanelPath,
-  hasRole,
+  getPrimaryRole,
+  isAllowedPanelPath,
   useAuth,
   type RoleName,
 } from "@/features/auth";
@@ -24,67 +26,65 @@ interface PanelNavItem {
   label: string;
   description: string;
   icon: typeof BookOpen;
-  allowedRoles?: RoleName[];
+  ownerRole: RoleName;
+  exact?: boolean;
 }
 
 const PANEL_LINKS: PanelNavItem[] = [
   {
     href: "/panel/student",
-    label: "پنل دانشجو",
+    label: "پنل هنرجو",
     description: "دوره‌ها، رزروها، سفارش‌ها و تعیین سطح",
     icon: BookOpen,
+    ownerRole: "student",
+    exact: true,
   },
   {
     href: "/panel/instructor",
     label: "پنل استاد",
     description: "مدیریت دوره، کلاس زنده، دیسکاشن و پادکست",
     icon: GraduationCap,
-    allowedRoles: ["instructor", "admin"],
+    ownerRole: "instructor",
+    exact: true,
   },
   {
     href: "/panel/admin",
     label: "پنل مدیریت (ادمین)",
     description: "تایید فیش‌ها، کوپن‌ها، دیدگاه‌ها و اساتید",
     icon: ShieldCheck,
-    allowedRoles: ["admin"],
+    ownerRole: "admin",
+    exact: true,
+  },
+  {
+    href: "/panel/admin/users",
+    label: "مدیریت کاربران و دسترسی‌ها",
+    description: "لیست کل کاربران و تغییر سطح دسترسی",
+    icon: Users,
+    ownerRole: "admin",
   },
 ];
 
 const ROLE_LABELS: Record<RoleName, string> = {
-  student: "دانشجو",
+  student: "هنرجو",
   instructor: "استاد",
   admin: "ادمین",
 };
 
-function PanelGuardAndNav({ roles }: { roles: RoleName[] }) {
+function PanelNav({ roles }: { roles: RoleName[] }) {
   const pathname = usePathname();
-  const router = useRouter();
+  const primaryRole = getPrimaryRole(roles);
 
-  const isAdmin = hasRole(roles, "admin");
-  const isInstructor = hasRole(roles, "instructor");
-
-  useEffect(() => {
-    if (pathname.startsWith("/panel/admin") && !isAdmin) {
-      router.replace(getDefaultPanelPath(roles));
-    } else if (
-      pathname.startsWith("/panel/instructor") &&
-      !isInstructor &&
-      !isAdmin
-    ) {
-      router.replace(getDefaultPanelPath(roles));
-    }
-  }, [pathname, isAdmin, isInstructor, roles, router]);
-
-  const visibleLinks = PANEL_LINKS.filter((item) => {
-    if (!item.allowedRoles) return true;
-    return item.allowedRoles.some((r) => roles.includes(r));
-  });
+  const visibleLinks = PANEL_LINKS.filter(
+    (item) => item.ownerRole === primaryRole,
+  );
 
   return (
     <nav className="space-y-1.5">
       {visibleLinks.map((item) => {
         const Icon = item.icon;
-        const active = pathname.startsWith(item.href);
+        const active = item.exact
+          ? pathname === item.href
+          : pathname === item.href || pathname.startsWith(`${item.href}/`);
 
         return (
           <Link
@@ -120,6 +120,32 @@ function PanelGuardAndNav({ roles }: { roles: RoleName[] }) {
   );
 }
 
+function PanelContentGuard({
+  roles,
+  children,
+}: {
+  roles: RoleName[];
+  children: ReactNode;
+}) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const allowed = isAllowedPanelPath(pathname, roles);
+
+  useEffect(() => {
+    if (!allowed) {
+      router.replace(getDefaultPanelPath(roles));
+    }
+  }, [allowed, roles, router]);
+
+  if (!allowed) {
+    return (
+      <div className="h-72 animate-pulse rounded-2xl border border-border bg-muted/40" />
+    );
+  }
+
+  return <>{children}</>;
+}
+
 export function PanelShell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const { user, isLoading } = useAuth();
@@ -137,6 +163,8 @@ export function PanelShell({ children }: { children: ReactNode }) {
       </div>
     );
   }
+
+  const primaryRole = getPrimaryRole(user.roles);
 
   return (
     <div className="mx-auto grid w-full max-w-7xl gap-6 px-4 py-8 sm:px-6 lg:grid-cols-12">
@@ -157,24 +185,32 @@ export function PanelShell({ children }: { children: ReactNode }) {
           </div>
 
           <div className="mt-3 flex flex-wrap gap-1.5 border-t border-border pt-3">
-            {user.roles.map((role) => (
-              <Badge key={role} variant="secondary">
-                {ROLE_LABELS[role] ?? role}
-              </Badge>
-            ))}
-            <Badge variant="outline" className="gap-1">
-              <Sparkles className="size-3 text-primary" />
-              {user.freeDiscussionCredits} اعتبار
+            <Badge variant="secondary">
+              {ROLE_LABELS[primaryRole] ?? primaryRole}
             </Badge>
+            {primaryRole === "student" && (
+              <Badge variant="outline" className="gap-1">
+                <Sparkles className="size-3 text-primary" />
+                {user.freeDiscussionCredits} اعتبار
+              </Badge>
+            )}
           </div>
         </div>
 
         <Suspense fallback={null}>
-          <PanelGuardAndNav roles={user.roles} />
+          <PanelNav roles={user.roles} />
         </Suspense>
       </aside>
 
-      <section className="min-w-0 lg:col-span-9">{children}</section>
+      <section className="min-w-0 lg:col-span-9">
+        <Suspense
+          fallback={
+            <div className="h-72 animate-pulse rounded-2xl border border-border bg-muted/40" />
+          }
+        >
+          <PanelContentGuard roles={user.roles}>{children}</PanelContentGuard>
+        </Suspense>
+      </section>
     </div>
   );
 }

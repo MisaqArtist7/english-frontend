@@ -22,7 +22,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
-import { getDefaultPanelPath, useAuth } from "@/features/auth";
+import { getDefaultPanelPath, getPrimaryRole, useAuth } from "@/features/auth";
 import { cn } from "@/lib/utils";
 import { BrandLogo } from "./brand-logo";
 import { ThemeToggle } from "./theme-toggle";
@@ -154,15 +154,17 @@ export function Navbar() {
                       <p className="mt-0.5 font-mono text-xs text-muted-foreground">
                         {user.phone}
                       </p>
-                      <div className="mt-2.5 flex items-center justify-between rounded-xl bg-primary/10 px-3 py-1.5 text-xs">
-                        <span className="flex items-center gap-1.5 font-medium text-foreground">
-                          <Sparkles className="size-3.5 text-primary" />
-                          اعتبار مکالمه آزاد
-                        </span>
-                        <Badge className="font-mono">
-                          {user.freeDiscussionCredits}
-                        </Badge>
-                      </div>
+                      {getPrimaryRole(user.roles) === "student" && (
+                        <div className="mt-2.5 flex items-center justify-between rounded-xl bg-primary/10 px-3 py-1.5 text-xs">
+                          <span className="flex items-center gap-1.5 font-medium text-foreground">
+                            <Sparkles className="size-3.5 text-primary" />
+                            اعتبار مکالمه آزاد
+                          </span>
+                          <Badge className="font-mono">
+                            {user.freeDiscussionCredits}
+                          </Badge>
+                        </div>
+                      )}
                     </div>
 
                     <div className="space-y-1 p-2">
@@ -172,7 +174,13 @@ export function Navbar() {
                         className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-semibold text-foreground transition-colors hover:bg-muted"
                       >
                         <LayoutDashboard className="size-4 text-primary" />
-                        <span>ورود به پنل کاربری</span>
+                        <span>
+                          {getPrimaryRole(user.roles) === "admin"
+                            ? "ورود به پنل مدیریت"
+                            : getPrimaryRole(user.roles) === "instructor"
+                              ? "ورود به پنل استاد"
+                              : "ورود به پنل هنرجو"}
+                        </span>
                       </Link>
 
                       <button

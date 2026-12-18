@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import Link from "next/link";
 import {
   BadgeCheck,
   Check,
@@ -8,6 +9,7 @@ import {
   Receipt,
   Tag,
   Trash2,
+  Users,
   X,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -169,12 +171,23 @@ export function AdminPanel() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-extrabold">پنل مدیریت (Admin Console)</h1>
-        <p className="text-sm text-muted-foreground">
-          تایید فیش‌های کارت‌به‌کارت، مدیریت کدهای تخفیف، تایید دیدگاه‌ها و
-          احرازهویت اساتید
-        </p>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-extrabold">پنل مدیریت (Admin Console)</h1>
+          <p className="text-sm text-muted-foreground">
+            تایید فیش‌های کارت‌به‌کارت، مدیریت کدهای تخفیف، تایید دیدگاه‌ها،
+            احرازهویت اساتید و مدیریت دسترسی کاربران
+          </p>
+        </div>
+
+        <Button
+          size="sm"
+          render={<Link href="/panel/admin/users" />}
+          className="gap-1.5"
+        >
+          <Users className="size-4" />
+          مدیریت کاربران و دسترسی‌ها
+        </Button>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
