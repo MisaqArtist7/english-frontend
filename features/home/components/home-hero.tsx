@@ -110,8 +110,8 @@ export function HomeHero({
           <div className="relative flex justify-center lg:col-span-6">
             <div className="relative w-full max-w-xl overflow-hidden rounded-3xl border border-border/60 bg-card p-3 shadow-lg shadow-primary/5">
               <Image
-                src="/images/hero-student.jpg"
-                alt="زبان‌آموز در حال یادگیری انگلیسی و آلمانی با لپ‌تاپ و هدفون"
+                src="/images/hojjat.webp"
+                alt="حجت پور همتی، مدرس زبان انگلیسی و آلمانی"
                 width={1024}
                 height={768}
                 priority
@@ -123,10 +123,10 @@ export function HomeHero({
                 </span>
                 <div className="text-right">
                   <p className="text-xs font-bold text-foreground">
-                    پیش‌نمایش رایگان
+                    حجت پور همتی
                   </p>
                   <p className="text-[11px] text-muted-foreground">
-                    جلسه اول همه دوره‌ها باز است
+                    مدرس زبان انگلیسی و آلمانی
                   </p>
                 </div>
               </div>
