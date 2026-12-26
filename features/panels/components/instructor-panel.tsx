@@ -14,7 +14,7 @@ import { Input } from "@/components/ui/input";
 import { useAuth } from "@/features/auth";
 import { createDiscussion } from "@/features/discussions/services/discussion.client";
 import { createLiveClass } from "@/features/live-classes/services/live-class.client";
-import { createPodcast } from "@/features/podcasts/services/podcast.client";
+import { PodcastManager } from "@/features/podcasts/components/podcast-manager";
 import { ApiError, apiRequest } from "@/lib/api-client";
 
 type InstructorTab = "course" | "live_class" | "discussion" | "podcast";
@@ -52,12 +52,6 @@ export function InstructorPanel() {
   const [discQuestions, setDiscQuestions] = useState("");
   const [discMeetingUrl, setDiscMeetingUrl] = useState("");
   const [discCapacity, setDiscCapacity] = useState("8");
-
-  // Podcast form
-  const [podTitle, setPodTitle] = useState("");
-  const [podSlug, setPodSlug] = useState("");
-  const [podAudioUrl, setPodAudioUrl] = useState("");
-  const [podTranscription, setPodTranscription] = useState("");
 
   async function handleCreateCourse(e: FormEvent) {
     e.preventDefault();
@@ -163,38 +157,6 @@ export function InstructorPanel() {
     } catch (err) {
       setFeedback(
         err instanceof ApiError ? err.message : "خطا در زمان‌بندی جلسه.",
-      );
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function handleCreatePodcast(e: FormEvent) {
-    e.preventDefault();
-    setFeedback(null);
-    if (!token) {
-      setFeedback("برای انتشار پادکست ابتدا با حساب استاد یا ادمین وارد شوید.");
-      return;
-    }
-    setBusy(true);
-    try {
-      await createPodcast(token, {
-        title: podTitle,
-        slug: podSlug,
-        audioUrl: podAudioUrl,
-        transcription: podTranscription,
-        language: "english",
-        level: "B1",
-        status: "published",
-      });
-      setFeedback("اپیزود پادکست با موفقیت منتشر شد.");
-      setPodTitle("");
-      setPodSlug("");
-      setPodAudioUrl("");
-      setPodTranscription("");
-    } catch (err) {
-      setFeedback(
-        err instanceof ApiError ? err.message : "خطا در انتشار پادکست.",
       );
     } finally {
       setBusy(false);
@@ -485,55 +447,7 @@ export function InstructorPanel() {
         </Card>
       )}
 
-      {tab === "podcast" && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">
-              انتشار اپیزود پادکست (`POST /api/v1/podcasts`)
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={handleCreatePodcast} className="space-y-4">
-              <div className="grid gap-4 sm:grid-cols-2">
-                <Input
-                  required
-                  placeholder="عنوان اپیزود پادکست"
-                  value={podTitle}
-                  onChange={(e) => setPodTitle(e.target.value)}
-                />
-                <Input
-                  required
-                  dir="ltr"
-                  placeholder="english-idioms-ep-3"
-                  value={podSlug}
-                  onChange={(e) => setPodSlug(e.target.value)}
-                  className="font-mono"
-                />
-              </div>
-              <Input
-                required
-                dir="ltr"
-                placeholder="https://cdn.example.com/podcast-ep3.mp3"
-                value={podAudioUrl}
-                onChange={(e) => setPodAudioUrl(e.target.value)}
-                className="font-mono text-xs"
-              />
-              <textarea
-                required
-                rows={5}
-                dir="ltr"
-                placeholder="Full SEO transcription..."
-                value={podTranscription}
-                onChange={(e) => setPodTranscription(e.target.value)}
-                className="w-full rounded-xl border border-input bg-background p-3 text-sm outline-none focus:border-primary"
-              />
-              <Button type="submit" disabled={busy}>
-                {busy ? "در حال انتشار..." : "انتشار پادکست"}
-              </Button>
-            </form>
-          </CardContent>
-        </Card>
-      )}
+      {tab === "podcast" && <PodcastManager canDelete={false} />}
     </div>
   );
 }

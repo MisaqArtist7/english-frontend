@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   BadgeCheck,
   Check,
+  Headphones,
   MessageSquare,
   Receipt,
   Tag,
@@ -31,9 +32,11 @@ import {
   type CouponItem,
   type OrderItem,
 } from "@/features/orders";
+import { PodcastManager } from "@/features/podcasts/components/podcast-manager";
+import { getManagePodcasts } from "@/features/podcasts/services/podcast.client";
 import { ApiError, apiRequest, formatToman } from "@/lib/api-client";
 
-type AdminTab = "orders" | "coupons" | "comments" | "instructors";
+type AdminTab = "orders" | "coupons" | "comments" | "instructors" | "podcasts";
 
 export function AdminPanel() {
   const { token } = useAuth();
@@ -41,6 +44,7 @@ export function AdminPanel() {
   const [orders, setOrders] = useState<OrderItem[]>([]);
   const [coupons, setCoupons] = useState<CouponItem[]>([]);
   const [comments, setComments] = useState<CommentItem[]>([]);
+  const [podcastCount, setPodcastCount] = useState<number>(0);
   const [adminNotes, setAdminNotes] = useState<Record<number, string>>({});
   const [feedback, setFeedback] = useState<string | null>(null);
 
@@ -63,11 +67,13 @@ export function AdminPanel() {
       getAdminOrders(token, "pending_approval"),
       getCoupons(token),
       getPendingComments(token),
-    ]).then(([ord, cpn, cmt]) => {
+      getManagePodcasts(token),
+    ]).then(([ord, cpn, cmt, pod]) => {
       if (!active) return;
       if (ord.status === "fulfilled") setOrders(ord.value);
       if (cpn.status === "fulfilled") setCoupons(cpn.value);
       if (cmt.status === "fulfilled") setComments(cmt.value);
+      if (pod.status === "fulfilled") setPodcastCount(pod.value.length);
     });
 
     return () => {
@@ -190,7 +196,7 @@ export function AdminPanel() {
         </Button>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardContent className="flex items-center justify-between pt-5">
             <div>
@@ -224,6 +230,15 @@ export function AdminPanel() {
             <MessageSquare className="size-8 text-primary/70" />
           </CardContent>
         </Card>
+        <Card>
+          <CardContent className="flex items-center justify-between pt-5">
+            <div>
+              <p className="text-xs text-muted-foreground">اپیزودهای پادکست</p>
+              <p className="mt-1 text-2xl font-extrabold">{podcastCount}</p>
+            </div>
+            <Headphones className="size-8 text-primary/70" />
+          </CardContent>
+        </Card>
       </div>
 
       <div className="flex flex-wrap gap-2 rounded-2xl border border-border bg-card p-2">
@@ -233,6 +248,7 @@ export function AdminPanel() {
             { id: "coupons", label: "کدهای تخفیف", icon: Tag },
             { id: "comments", label: "صف دیدگاه‌ها", icon: MessageSquare },
             { id: "instructors", label: "تایید اساتید", icon: BadgeCheck },
+            { id: "podcasts", label: "مدیریت پادکست‌ها", icon: Headphones },
           ] as const
         ).map((item) => {
           const Icon = item.icon;
@@ -491,6 +507,10 @@ export function AdminPanel() {
             </div>
           </CardContent>
         </Card>
+      )}
+
+      {tab === "podcasts" && (
+        <PodcastManager canDelete onCountChange={setPodcastCount} />
       )}
     </div>
   );
