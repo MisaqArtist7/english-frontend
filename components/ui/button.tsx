@@ -8,7 +8,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "relative z-1 overflow-hidden border-0 bg-[linear-gradient(0deg,var(--primary-hover)_0%,var(--primary)_100%)] text-primary-foreground shadow-sm before:pointer-events-none before:absolute before:-top-[180px] before:left-0 before:inline-block before:h-full before:w-[30px] before:bg-white before:content-[''] before:animate-[shiny-btn1_3s_ease-in-out_infinite] hover:text-primary-foreground hover:no-underline hover:opacity-70 active:translate-y-0.5 active:shadow-[4px_4px_6px_0_rgba(255,255,255,0.3),-4px_-4px_6px_0_rgba(116,125,136,0.2),inset_-4px_-4px_6px_0_rgba(255,255,255,0.2),inset_4px_4px_6px_0_rgba(0,0,0,0.2)]",
+          "relative z-1 overflow-hidden border-0 bg-primary text-primary-foreground shadow-sm before:pointer-events-none before:absolute before:-top-[180px] before:left-0 before:inline-block before:h-full before:w-[30px] before:bg-white before:opacity-0 before:content-[''] hover:text-primary-foreground hover:no-underline hover:before:animate-[shiny-btn1_0.75s_ease-in-out] active:translate-y-0.5 active:shadow-[4px_4px_6px_0_rgba(255,255,255,0.3),-4px_-4px_6px_0_rgba(116,125,136,0.2),inset_-4px_-4px_6px_0_rgba(255,255,255,0.2),inset_4px_4px_6px_0_rgba(0,0,0,0.2)]",
         outline:
           "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
         secondary:
