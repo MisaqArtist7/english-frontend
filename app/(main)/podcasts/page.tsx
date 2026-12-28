@@ -11,7 +11,7 @@ export default async function PodcastsPage() {
   const { data, isMock } = await getPodcasts();
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6">
+    <div className="mx-auto w-[90%] py-8">
       <PodcastsCatalog podcasts={data} isMock={isMock} />
     </div>
   );
