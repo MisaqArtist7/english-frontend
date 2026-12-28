@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   BookOpen,
   GraduationCap,
+  Headphones,
   ShieldCheck,
   Sparkles,
   UserCircle2,
@@ -48,12 +49,26 @@ const PANEL_LINKS: PanelNavItem[] = [
     exact: true,
   },
   {
+    href: "/panel/instructor/podcasts",
+    label: "مدیریت پادکست‌ها",
+    description: "افزودن، ویرایش و انتشار اپیزودهای پادکست",
+    icon: Headphones,
+    ownerRole: "instructor",
+  },
+  {
     href: "/panel/admin",
     label: "پنل مدیریت (ادمین)",
     description: "تایید فیش‌ها، کوپن‌ها، دیدگاه‌ها و اساتید",
     icon: ShieldCheck,
     ownerRole: "admin",
     exact: true,
+  },
+  {
+    href: "/panel/admin/podcasts",
+    label: "مدیریت پادکست‌ها",
+    description: "افزودن، ویرایش، انتشار و حذف پادکست‌ها",
+    icon: Headphones,
+    ownerRole: "admin",
   },
   {
     href: "/panel/admin/users",

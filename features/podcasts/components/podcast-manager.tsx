@@ -15,7 +15,6 @@ import {
   PlusCircle,
   RefreshCw,
   Search,
-  Sparkles,
   Trash2,
   X,
 } from "lucide-react";
@@ -45,14 +44,68 @@ import type {
 const CEFR_LEVELS: CefrLevel[] = ["A1", "A2", "B1", "B2", "C1", "C2"];
 const SLUG_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
+const PERSIAN_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+
+const PERSIAN_TO_LATIN: Record<string, string> = {
+  ا: "a",
+  آ: "a",
+  أ: "a",
+  إ: "e",
+  ب: "b",
+  پ: "p",
+  ت: "t",
+  ث: "s",
+  ج: "j",
+  چ: "ch",
+  ح: "h",
+  خ: "kh",
+  د: "d",
+  ذ: "z",
+  ر: "r",
+  ز: "z",
+  ژ: "zh",
+  س: "s",
+  ش: "sh",
+  ص: "s",
+  ض: "z",
+  ط: "t",
+  ظ: "z",
+  ع: "a",
+  غ: "gh",
+  ف: "f",
+  ق: "gh",
+  ک: "k",
+  ك: "k",
+  گ: "g",
+  ل: "l",
+  م: "m",
+  ن: "n",
+  و: "v",
+  ه: "h",
+  ة: "h",
+  ی: "y",
+  ي: "y",
+  ئ: "y",
+};
+
 function slugifyText(input: string): string {
-  return input
-    .toLowerCase()
+  const normalized = input
     .trim()
-    .replace(/[^a-z0-9\s-]/g, "")
+    .replace(/[۰-۹]/g, (d) => String(PERSIAN_DIGITS.indexOf(d)))
+    .replace(/[٠-٩]/g, (d) => String(ARABIC_DIGITS.indexOf(d)))
+    .replace(/\u200c/g, " ")
+    .split("")
+    .map((ch) => PERSIAN_TO_LATIN[ch] ?? ch)
+    .join("");
+
+  return normalized
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, " ")
+    .trim()
     .replace(/\s+/g, "-")
     .replace(/-+/g, "-")
-    .replace(/^-|-$/g, "");
+    .replace(/^-+|-+$/g, "");
 }
 
 function isValidHttpUrl(value: string): boolean {
@@ -211,11 +264,9 @@ export function PodcastManager({
     formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  function handleAutoSlug() {
-    const generated = slugifyText(title);
-    if (generated) {
-      setSlug(generated);
-    }
+  function handleTitleChange(nextTitle: string) {
+    setTitle(nextTitle);
+    setSlug(slugifyText(nextTitle));
   }
 
   async function handleSubmit(e: FormEvent) {
@@ -450,31 +501,21 @@ export function PodcastManager({
                     maxLength={200}
                     placeholder="مثلاً: اپیزود ۱ — اصطلاحات روزمره انگلیسی"
                     value={title}
-                    onChange={(e) => setTitle(e.target.value)}
+                    onChange={(e) => handleTitleChange(e.target.value)}
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <label className="text-xs font-medium text-muted-foreground">
-                      نامک (Slug انگلیسی) *
-                    </label>
-                    <button
-                      type="button"
-                      onClick={handleAutoSlug}
-                      className="inline-flex items-center gap-1 text-[11px] font-medium text-primary hover:underline"
-                    >
-                      <Sparkles className="size-3" />
-                      ساخت خودکار از عنوان
-                    </button>
-                  </div>
+                  <label className="text-xs font-medium text-muted-foreground">
+                    نامک (Slug — تولید خودکار از عنوان)
+                  </label>
                   <Input
                     required
+                    readOnly
                     dir="ltr"
                     placeholder="everyday-english-idioms-ep-1"
                     value={slug}
-                    onChange={(e) => setSlug(e.target.value)}
-                    className="font-mono text-xs"
+                    className="cursor-default bg-muted/50 font-mono text-xs text-muted-foreground"
                   />
                 </div>
               </div>
