@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import Link from "next/link";
 import {
   ChevronDown,
@@ -11,11 +11,15 @@ import {
   EyeOff,
   Globe,
   Headphones,
+  ImagePlus,
+  Loader2,
+  Music2,
   Pencil,
   PlusCircle,
   RefreshCw,
   Search,
   Trash2,
+  Upload,
   X,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -34,6 +38,7 @@ import {
   deletePodcast,
   getManagePodcasts,
   updatePodcast,
+  uploadPodcastMedia,
 } from "../services/podcast.client";
 import type {
   CreatePodcastPayload,
@@ -128,6 +133,8 @@ export function PodcastManager({
 }: PodcastManagerProps) {
   const { token } = useAuth();
   const formRef = useRef<HTMLDivElement>(null);
+  const audioInputRef = useRef<HTMLInputElement>(null);
+  const coverInputRef = useRef<HTMLInputElement>(null);
 
   const [podcasts, setPodcasts] = useState<PodcastItem[]>([]);
   const [loadingList, setLoadingList] = useState(false);
@@ -144,7 +151,11 @@ export function PodcastManager({
   const [episodeNumber, setEpisodeNumber] = useState("");
   const [durationMinutes, setDurationMinutes] = useState("");
   const [audioUrl, setAudioUrl] = useState("");
+  const [audioFileName, setAudioFileName] = useState<string | null>(null);
+  const [uploadingAudio, setUploadingAudio] = useState(false);
   const [coverImageUrl, setCoverImageUrl] = useState("");
+  const [coverFileName, setCoverFileName] = useState<string | null>(null);
+  const [uploadingCover, setUploadingCover] = useState(false);
   const [description, setDescription] = useState("");
   const [transcription, setTranscription] = useState("");
   const [metaTitle, setMetaTitle] = useState("");
@@ -232,7 +243,11 @@ export function PodcastManager({
     setEpisodeNumber("");
     setDurationMinutes("");
     setAudioUrl("");
+    setAudioFileName(null);
     setCoverImageUrl("");
+    setCoverFileName(null);
+    if (audioInputRef.current) audioInputRef.current.value = "";
+    if (coverInputRef.current) coverInputRef.current.value = "";
     setDescription("");
     setTranscription("");
     setMetaTitle("");
@@ -255,7 +270,11 @@ export function PodcastManager({
       podcast.durationMinutes !== null ? String(podcast.durationMinutes) : "",
     );
     setAudioUrl(podcast.audioUrl);
+    setAudioFileName(podcast.audioUrl.split("/").pop() ?? null);
     setCoverImageUrl(podcast.coverImageUrl ?? "");
+    setCoverFileName(
+      podcast.coverImageUrl ? (podcast.coverImageUrl.split("/").pop() ?? null) : null,
+    );
     setDescription(podcast.description ?? "");
     setTranscription(podcast.transcription);
     setMetaTitle(podcast.metaTitle ?? "");
@@ -267,6 +286,87 @@ export function PodcastManager({
   function handleTitleChange(nextTitle: string) {
     setTitle(nextTitle);
     setSlug(slugifyText(nextTitle));
+  }
+
+  async function handleAudioFileSelect(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!token) {
+      setFeedback({
+        type: "error",
+        message: "برای آپلود فایل صوتی ابتدا وارد حساب خود شوید.",
+      });
+      return;
+    }
+
+    // Auto-detect duration in minutes if user hasn't entered one yet
+    if (!durationMinutes) {
+      const objectUrl = URL.createObjectURL(file);
+      const probe = new Audio(objectUrl);
+      probe.addEventListener("loadedmetadata", () => {
+        if (Number.isFinite(probe.duration) && probe.duration > 0) {
+          setDurationMinutes(String(Math.max(1, Math.round(probe.duration / 60))));
+        }
+        URL.revokeObjectURL(objectUrl);
+      });
+      probe.addEventListener("error", () => {
+        URL.revokeObjectURL(objectUrl);
+      });
+    }
+
+    setFeedback(null);
+    setUploadingAudio(true);
+    try {
+      const uploaded = await uploadPodcastMedia(token, file, "audio");
+      setAudioUrl(uploaded.url);
+      setAudioFileName(file.name);
+      setFeedback({
+        type: "success",
+        message: `فایل صوتی «${file.name}» با موفقیت آپلود شد.`,
+      });
+    } catch (err) {
+      setFeedback({
+        type: "error",
+        message:
+          err instanceof ApiError ? err.message : "خطا در آپلود فایل صوتی.",
+      });
+    } finally {
+      setUploadingAudio(false);
+      e.target.value = "";
+    }
+  }
+
+  async function handleCoverFileSelect(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!token) {
+      setFeedback({
+        type: "error",
+        message: "برای آپلود تصویر کاور ابتدا وارد حساب خود شوید.",
+      });
+      return;
+    }
+
+    setFeedback(null);
+    setUploadingCover(true);
+    try {
+      const uploaded = await uploadPodcastMedia(token, file, "cover");
+      setCoverImageUrl(uploaded.url);
+      setCoverFileName(file.name);
+      setFeedback({
+        type: "success",
+        message: `تصویر کاور «${file.name}» با موفقیت آپلود شد.`,
+      });
+    } catch (err) {
+      setFeedback({
+        type: "error",
+        message:
+          err instanceof ApiError ? err.message : "خطا در آپلود تصویر کاور.",
+      });
+    } finally {
+      setUploadingCover(false);
+      e.target.value = "";
+    }
   }
 
   async function handleSubmit(e: FormEvent) {
@@ -305,7 +405,7 @@ export function PodcastManager({
     if (!isValidHttpUrl(cleanAudioUrl)) {
       setFeedback({
         type: "error",
-        message: "لینک فایل صوتی معتبر نیست (باید با http:// یا https:// شروع شود).",
+        message: "لطفاً ابتدا فایل صوتی اپیزود را انتخاب و آپلود کنید.",
       });
       return;
     }
@@ -511,11 +611,12 @@ export function PodcastManager({
                   </label>
                   <Input
                     required
-                    readOnly
+                    disabled
+                    tabIndex={-1}
                     dir="ltr"
                     placeholder="everyday-english-idioms-ep-1"
                     value={slug}
-                    className="cursor-default bg-muted/50 font-mono text-xs text-muted-foreground"
+                    className="pointer-events-none caret-transparent select-none bg-muted/60 font-mono text-xs text-muted-foreground disabled:opacity-100"
                   />
                 </div>
               </div>
@@ -594,33 +695,131 @@ export function PodcastManager({
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <div className="space-y-1.5">
-                  <label className="text-xs font-medium text-muted-foreground">
-                    لینک فایل صوتی (MP3 / Audio URL) *
-                  </label>
-                  <Input
-                    required
-                    dir="ltr"
-                    type="url"
-                    placeholder="https://cdn.example.com/podcasts/ep1.mp3"
-                    value={audioUrl}
-                    onChange={(e) => setAudioUrl(e.target.value)}
-                    className="font-mono text-xs"
+                <div className="space-y-2 rounded-xl border border-border bg-muted/20 p-3.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <label className="flex items-center gap-1.5 text-xs font-medium text-foreground">
+                      <Music2 className="size-3.5 text-primary" />
+                      فایل صوتی اپیزود *
+                    </label>
+                    {audioUrl && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setAudioUrl("");
+                          setAudioFileName(null);
+                          if (audioInputRef.current) {
+                            audioInputRef.current.value = "";
+                          }
+                        }}
+                        className="inline-flex items-center gap-1 text-[11px] text-destructive hover:underline"
+                      >
+                        <X className="size-3" />
+                        حذف فایل
+                      </button>
+                    )}
+                  </div>
+
+                  <input
+                    ref={audioInputRef}
+                    type="file"
+                    accept="audio/mpeg,audio/mp3,audio/wav,audio/ogg,audio/mp4,audio/x-m4a,audio/aac,audio/webm"
+                    onChange={handleAudioFileSelect}
+                    className="hidden"
                   />
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      disabled={uploadingAudio}
+                      onClick={() => audioInputRef.current?.click()}
+                      className="gap-1.5"
+                    >
+                      {uploadingAudio ? (
+                        <Loader2 className="size-3.5 animate-spin" />
+                      ) : (
+                        <Upload className="size-3.5" />
+                      )}
+                      {uploadingAudio
+                        ? "در حال آپلود صوت..."
+                        : audioUrl
+                          ? "تغییر فایل صوتی"
+                          : "انتخاب فایل صوتی"}
+                    </Button>
+                    <span className="truncate text-xs text-muted-foreground">
+                      {audioFileName ?? "MP3, WAV, M4A, OGG (حداکثر ۵۰ مگابایت)"}
+                    </span>
+                  </div>
                 </div>
 
-                <div className="space-y-1.5">
-                  <label className="text-xs font-medium text-muted-foreground">
-                    لینک تصویر کاور (اختیاری)
-                  </label>
-                  <Input
-                    dir="ltr"
-                    type="url"
-                    placeholder="https://cdn.example.com/podcasts/ep1-cover.jpg"
-                    value={coverImageUrl}
-                    onChange={(e) => setCoverImageUrl(e.target.value)}
-                    className="font-mono text-xs"
+                <div className="space-y-2 rounded-xl border border-border bg-muted/20 p-3.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <label className="flex items-center gap-1.5 text-xs font-medium text-foreground">
+                      <ImagePlus className="size-3.5 text-primary" />
+                      تصویر کاور اپیزود (اختیاری)
+                    </label>
+                    {coverImageUrl && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setCoverImageUrl("");
+                          setCoverFileName(null);
+                          if (coverInputRef.current) {
+                            coverInputRef.current.value = "";
+                          }
+                        }}
+                        className="inline-flex items-center gap-1 text-[11px] text-destructive hover:underline"
+                      >
+                        <X className="size-3" />
+                        حذف تصویر
+                      </button>
+                    )}
+                  </div>
+
+                  <input
+                    ref={coverInputRef}
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/gif"
+                    onChange={handleCoverFileSelect}
+                    className="hidden"
                   />
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      disabled={uploadingCover}
+                      onClick={() => coverInputRef.current?.click()}
+                      className="gap-1.5"
+                    >
+                      {uploadingCover ? (
+                        <Loader2 className="size-3.5 animate-spin" />
+                      ) : (
+                        <ImagePlus className="size-3.5" />
+                      )}
+                      {uploadingCover
+                        ? "در حال آپلود تصویر..."
+                        : coverImageUrl
+                          ? "تغییر تصویر کاور"
+                          : "انتخاب تصویر کاور"}
+                    </Button>
+                    <span className="truncate text-xs text-muted-foreground">
+                      {coverFileName ?? "JPG, PNG, WEBP (حداکثر ۵ مگابایت)"}
+                    </span>
+                  </div>
+
+                  {isValidHttpUrl(coverImageUrl.trim()) && (
+                    <div className="pt-1">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={coverImageUrl.trim()}
+                        alt="پیش‌نمایش کاور پادکست"
+                        className="h-20 w-32 rounded-lg border border-border object-cover"
+                      />
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -718,7 +917,10 @@ export function PodcastManager({
               </div>
 
               <div className="flex flex-wrap items-center gap-2 pt-1">
-                <Button type="submit" disabled={submitting}>
+                <Button
+                  type="submit"
+                  disabled={submitting || uploadingAudio || uploadingCover}
+                >
                   {submitting
                     ? "در حال ذخیره..."
                     : editingId !== null

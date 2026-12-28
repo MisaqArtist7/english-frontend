@@ -1,9 +1,51 @@
-import { apiRequest } from "@/lib/api-client";
+import { siteConfig } from "@/config/site";
+import { ApiError, apiRequest } from "@/lib/api-client";
+import type { ApiErrorResponse, ApiResponse } from "@/types/common";
 import type {
   CreatePodcastPayload,
   PodcastItem,
   UpdatePodcastPayload,
 } from "../types/podcast.types";
+
+export interface UploadedMediaResult {
+  url: string;
+  filename: string;
+  size: number;
+  mimeType: string;
+}
+
+export async function uploadPodcastMedia(
+  token: string,
+  file: File,
+  kind: "audio" | "cover",
+): Promise<UploadedMediaResult> {
+  const formData = new FormData();
+  formData.append("file", file);
+
+  const response = await fetch(
+    `${siteConfig.apiBaseUrl}/podcasts/upload?type=${kind}`,
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      body: formData,
+    },
+  );
+
+  const payload = (await response.json()) as ApiResponse<UploadedMediaResult>;
+
+  if (!response.ok || !payload.success) {
+    const err = payload as ApiErrorResponse;
+    throw new ApiError(
+      err.message || "خطا در آپلود فایل.",
+      response.status,
+      err.errors,
+    );
+  }
+
+  return payload.data;
+}
 
 export async function getManagePodcasts(
   token: string,
