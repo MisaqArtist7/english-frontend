@@ -43,7 +43,44 @@ export interface CourseSummary {
   instructor: CourseInstructorSummary;
 }
 
+export type CourseStatus = "draft" | "published" | "archived";
+
 export interface CourseDetail extends CourseSummary {
   isEnrolled: boolean;
   lessons: CourseLesson[];
+}
+
+export interface ManageCourseItem extends CourseSummary {
+  status: CourseStatus | string;
+  freeDiscussionBonus?: number;
+  lessons: CourseLesson[];
+  createdAt?: string;
+}
+
+export interface CreateCoursePayload {
+  title: string;
+  slug: string;
+  description: string;
+  thumbnailUrl: string;
+  language: Language;
+  level: CefrLevel;
+  price: number;
+  discountPrice?: number | null;
+  freeDiscussionBonus?: number;
+  metaTitle?: string;
+  metaDescription?: string;
+  status?: CourseStatus;
+}
+
+export type UpdateCoursePayload = Partial<CreateCoursePayload>;
+
+export interface CreateLessonPayload {
+  title: string;
+  slug: string;
+  description?: string;
+  videoUrl: string;
+  isFreePreview?: boolean;
+  attachmentUrl?: string;
+  sortOrder: number;
+  durationMinutes: number;
 }

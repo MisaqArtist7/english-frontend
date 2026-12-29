@@ -12,10 +12,10 @@ export default async function CoursesPage() {
   const { data, isMock } = await getCourses();
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
+    <div className="mx-auto w-[90%] py-8">
       <Suspense
         fallback={
-          <div className="h-96 animate-pulse rounded-2xl border border-border bg-muted/40" />
+          <div className="h-96 animate-pulse rounded-3xl border border-border bg-muted/40" />
         }
       >
         <CoursesCatalog courses={data} isMock={isMock} />

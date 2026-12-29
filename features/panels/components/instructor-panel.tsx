@@ -5,17 +5,17 @@ import {
   BookOpen,
   Headphones,
   MessageSquare,
-  PlusCircle,
   Video,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/features/auth";
+import { CourseManager } from "@/features/courses/components/course-manager";
 import { createDiscussion } from "@/features/discussions/services/discussion.client";
 import { createLiveClass } from "@/features/live-classes/services/live-class.client";
 import { PodcastManager } from "@/features/podcasts/components/podcast-manager";
-import { ApiError, apiRequest } from "@/lib/api-client";
+import { ApiError } from "@/lib/api-client";
 
 type InstructorTab = "course" | "live_class" | "discussion" | "podcast";
 
@@ -24,18 +24,6 @@ export function InstructorPanel() {
   const [tab, setTab] = useState<InstructorTab>("course");
   const [feedback, setFeedback] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-
-  // Course form
-  const [courseTitle, setCourseTitle] = useState("");
-  const [courseSlug, setCourseSlug] = useState("");
-  const [courseLanguage, setCourseLanguage] = useState<"english" | "german">(
-    "english",
-  );
-  const [courseLevel, setCourseLevel] = useState("B1");
-  const [coursePrice, setCoursePrice] = useState("1500000");
-  const [courseDiscountPrice, setCourseDiscountPrice] = useState("");
-  const [courseBonus, setCourseBonus] = useState("1");
-  const [courseDescription, setCourseDescription] = useState("");
 
   // Live class form
   const [lcTitle, setLcTitle] = useState("");
@@ -52,45 +40,6 @@ export function InstructorPanel() {
   const [discQuestions, setDiscQuestions] = useState("");
   const [discMeetingUrl, setDiscMeetingUrl] = useState("");
   const [discCapacity, setDiscCapacity] = useState("8");
-
-  async function handleCreateCourse(e: FormEvent) {
-    e.preventDefault();
-    setFeedback(null);
-    if (!token) {
-      setFeedback("برای ایجاد دوره ابتدا با حساب استاد یا ادمین وارد شوید.");
-      return;
-    }
-    setBusy(true);
-    try {
-      await apiRequest("/courses", {
-        method: "POST",
-        token,
-        body: {
-          title: courseTitle,
-          slug: courseSlug,
-          description: courseDescription,
-          thumbnailUrl: "/images/course-ielts.jpg",
-          language: courseLanguage,
-          level: courseLevel,
-          price: Number(coursePrice),
-          discountPrice: courseDiscountPrice
-            ? Number(courseDiscountPrice)
-            : undefined,
-          freeDiscussionBonus: Number(courseBonus) || 0,
-        },
-      });
-      setFeedback("دوره جدید با موفقیت ایجاد شد.");
-      setCourseTitle("");
-      setCourseSlug("");
-      setCourseDescription("");
-    } catch (err) {
-      setFeedback(
-        err instanceof ApiError ? err.message : "خطا در ایجاد دوره جدید.",
-      );
-    } finally {
-      setBusy(false);
-    }
-  }
 
   async function handleCreateLiveClass(e: FormEvent) {
     e.preventDefault();
@@ -204,131 +153,7 @@ export function InstructorPanel() {
         </div>
       )}
 
-      {tab === "course" && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
-              <PlusCircle className="size-4 text-primary" />
-              ایجاد دوره ویدیویی جدید (`POST /api/v1/courses`)
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={handleCreateCourse} className="space-y-4">
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div className="space-y-1.5">
-                  <label className="text-xs font-medium text-muted-foreground">
-                    عنوان دوره
-                  </label>
-                  <Input
-                    required
-                    placeholder="مسترکلاس Writing آیلتس"
-                    value={courseTitle}
-                    onChange={(e) => setCourseTitle(e.target.value)}
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <label className="text-xs font-medium text-muted-foreground">
-                    نامک (Slug)
-                  </label>
-                  <Input
-                    required
-                    dir="ltr"
-                    placeholder="ielts-writing-master"
-                    value={courseSlug}
-                    onChange={(e) => setCourseSlug(e.target.value)}
-                    className="font-mono"
-                  />
-                </div>
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-4">
-                <div className="space-y-1.5">
-                  <label className="text-xs font-medium text-muted-foreground">
-                    زبان
-                  </label>
-                  <select
-                    value={courseLanguage}
-                    onChange={(e) =>
-                      setCourseLanguage(e.target.value as "english" | "german")
-                    }
-                    className="h-9 w-full rounded-lg border border-input bg-background px-3 text-sm"
-                  >
-                    <option value="english">انگلیسی</option>
-                    <option value="german">آلمانی</option>
-                  </select>
-                </div>
-                <div className="space-y-1.5">
-                  <label className="text-xs font-medium text-muted-foreground">
-                    سطح CEFR
-                  </label>
-                  <select
-                    value={courseLevel}
-                    onChange={(e) => setCourseLevel(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-input bg-background px-3 font-mono text-sm"
-                  >
-                    {["A1", "A2", "B1", "B2", "C1", "C2"].map((l) => (
-                      <option key={l} value={l}>
-                        {l}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div className="space-y-1.5">
-                  <label className="text-xs font-medium text-muted-foreground">
-                    قیمت اصلی (تومان)
-                  </label>
-                  <Input
-                    type="number"
-                    required
-                    value={coursePrice}
-                    onChange={(e) => setCoursePrice(e.target.value)}
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <label className="text-xs font-medium text-muted-foreground">
-                    قیمت با تخفیف (اختیاری)
-                  </label>
-                  <Input
-                    type="number"
-                    value={courseDiscountPrice}
-                    onChange={(e) => setCourseDiscountPrice(e.target.value)}
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="text-xs font-medium text-muted-foreground">
-                  اعتبار هدیه Free Discussion (`freeDiscussionBonus`)
-                </label>
-                <Input
-                  type="number"
-                  min={0}
-                  value={courseBonus}
-                  onChange={(e) => setCourseBonus(e.target.value)}
-                  className="max-w-44"
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="text-xs font-medium text-muted-foreground">
-                  توضیحات دوره
-                </label>
-                <textarea
-                  required
-                  rows={4}
-                  value={courseDescription}
-                  onChange={(e) => setCourseDescription(e.target.value)}
-                  className="w-full rounded-xl border border-input bg-background p-3 text-sm outline-none focus:border-primary"
-                />
-              </div>
-
-              <Button type="submit" disabled={busy}>
-                {busy ? "در حال ذخیره..." : "ثبت دوره جدید"}
-              </Button>
-            </form>
-          </CardContent>
-        </Card>
-      )}
+      {tab === "course" && <CourseManager canDelete={false} />}
 
       {tab === "live_class" && (
         <Card>

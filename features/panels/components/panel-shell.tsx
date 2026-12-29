@@ -49,6 +49,13 @@ const PANEL_LINKS: PanelNavItem[] = [
     exact: true,
   },
   {
+    href: "/panel/instructor/courses",
+    label: "مدیریت دوره‌ها",
+    description: "افزودن دوره، آپلود ویدیو و مدیریت جلسات",
+    icon: BookOpen,
+    ownerRole: "instructor",
+  },
+  {
     href: "/panel/instructor/podcasts",
     label: "مدیریت پادکست‌ها",
     description: "افزودن، ویرایش و انتشار اپیزودهای پادکست",
@@ -62,6 +69,13 @@ const PANEL_LINKS: PanelNavItem[] = [
     icon: ShieldCheck,
     ownerRole: "admin",
     exact: true,
+  },
+  {
+    href: "/panel/admin/courses",
+    label: "مدیریت دوره‌ها",
+    description: "افزودن دوره، مدیریت جلسات، انتشار و حذف",
+    icon: BookOpen,
+    ownerRole: "admin",
   },
   {
     href: "/panel/admin/podcasts",

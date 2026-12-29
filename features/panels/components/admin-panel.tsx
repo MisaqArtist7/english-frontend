@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import {
   BadgeCheck,
+  BookOpen,
   Check,
   Headphones,
   MessageSquare,
@@ -32,11 +33,18 @@ import {
   type CouponItem,
   type OrderItem,
 } from "@/features/orders";
+import { CourseManager } from "@/features/courses/components/course-manager";
 import { PodcastManager } from "@/features/podcasts/components/podcast-manager";
 import { getManagePodcasts } from "@/features/podcasts/services/podcast.client";
 import { ApiError, apiRequest, formatToman } from "@/lib/api-client";
 
-type AdminTab = "orders" | "coupons" | "comments" | "instructors" | "podcasts";
+type AdminTab =
+  | "orders"
+  | "coupons"
+  | "comments"
+  | "instructors"
+  | "courses"
+  | "podcasts";
 
 export function AdminPanel() {
   const { token } = useAuth();
@@ -248,6 +256,7 @@ export function AdminPanel() {
             { id: "coupons", label: "کدهای تخفیف", icon: Tag },
             { id: "comments", label: "صف دیدگاه‌ها", icon: MessageSquare },
             { id: "instructors", label: "تایید اساتید", icon: BadgeCheck },
+            { id: "courses", label: "مدیریت دوره‌ها", icon: BookOpen },
             { id: "podcasts", label: "مدیریت پادکست‌ها", icon: Headphones },
           ] as const
         ).map((item) => {
@@ -508,6 +517,8 @@ export function AdminPanel() {
           </CardContent>
         </Card>
       )}
+
+      {tab === "courses" && <CourseManager canDelete />}
 
       {tab === "podcasts" && (
         <PodcastManager canDelete onCountChange={setPodcastCount} />
