@@ -10,6 +10,7 @@ import {
   ChevronDown,
   ClipboardCheck,
   Headphones,
+  Layers,
   LayoutDashboard,
   Library,
   LogIn,
@@ -70,6 +71,12 @@ const FREE_RESOURCES_ITEMS = [
     label: "موسیقی و متن آهنگ",
     description: "Lyrics دوزبانه + بازی جای خالی",
     icon: Music,
+  },
+  {
+    href: "/flashcards",
+    label: "فلش‌کارت واژگان",
+    description: "کارت‌های چرخشی با معنی و مثال",
+    icon: Layers,
   },
 ] as const;
 

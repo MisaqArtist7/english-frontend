@@ -8,6 +8,7 @@ import {
   BookOpen,
   GraduationCap,
   Headphones,
+  Layers,
   Music,
   Quote,
   ShieldCheck,
@@ -87,6 +88,13 @@ const PANEL_LINKS: PanelNavItem[] = [
     ownerRole: "instructor",
   },
   {
+    href: "/panel/instructor/flashcards",
+    label: "مدیریت فلش‌کارت‌ها",
+    description: "ثبت واژگان با معنی و چند مثال",
+    icon: Layers,
+    ownerRole: "instructor",
+  },
+  {
     href: "/panel/admin",
     label: "پنل مدیریت (ادمین)",
     description: "تایید فیش‌ها، کوپن‌ها، دیدگاه‌ها و اساتید",
@@ -127,6 +135,13 @@ const PANEL_LINKS: PanelNavItem[] = [
     label: "مدیریت موسیقی‌ها",
     description: "آپلود آهنگ، متن، ترجمه و حذف",
     icon: Music,
+    ownerRole: "admin",
+  },
+  {
+    href: "/panel/admin/flashcards",
+    label: "مدیریت فلش‌کارت‌ها",
+    description: "ثبت، ویرایش و حذف فلش‌کارت‌ها",
+    icon: Layers,
     ownerRole: "admin",
   },
   {
