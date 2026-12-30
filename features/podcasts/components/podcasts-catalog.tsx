@@ -128,71 +128,63 @@ export function PodcastsCatalog({
 
   return (
     <div className="space-y-8">
-      {/* Hero Banner */}
-      <section className="relative overflow-hidden rounded-3xl border border-primary/15 px-6 py-8 shadow-sm sm:px-10 sm:py-11">
-        {/* Background Banner Image (mirrored for RTL so headphones sit on the left) */}
-        <Image
-          src="/images/podcast_banner.png"
-          alt="بنر پادکست‌های آموزشی زبان"
-          fill
-          priority
-          sizes="(max-width: 1280px) 100vw, 1280px"
-          className="pointer-events-none -scale-x-100 object-cover object-left"
-        />
+      {/* Boxed Rounded Hero Banner + Floating Intro/Search Card */}
+      <div>
+        <section className="overflow-hidden rounded-3xl border border-border/80 bg-[#142c3c] shadow-sm">
+          <div className="relative h-[200px] w-full overflow-hidden sm:h-[300px] md:h-[380px] lg:h-[440px]">
+            <Image
+              src="/images/banners/podcast-section.webp"
+              alt="بنر پادکست‌های آموزشی زبان"
+              fill
+              priority
+              sizes="90vw"
+              className="object-cover object-center"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-black/10 to-black/10"
+            />
+          </div>
+        </section>
 
-        {/* Subtle overlay for text readability on mobile & dark mode */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-gradient-to-l from-white/85 via-white/55 to-transparent sm:from-white/50 sm:via-white/15 sm:to-transparent dark:from-background/90 dark:via-background/75 dark:to-background/45"
-        />
-
-        <div className="relative grid items-center gap-8 lg:grid-cols-12">
-          {/* Text Column */}
-          <div className="space-y-5 lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-white/85 px-3.5 py-1.5 text-xs font-semibold text-primary shadow-2xs backdrop-blur-sm dark:bg-card/85">
-              <Headphones className="size-3.5" />
-              <span>شنیدن • یادگیری • پیشرفت</span>
-            </div>
-
-            <div className="space-y-3">
-              <h1 className="text-3xl font-black tracking-tight text-slate-900 sm:text-4xl lg:text-[2.65rem] lg:leading-[1.2] dark:text-foreground">
-                پادکست‌های{" "}
-                <span className="text-primary">آموزشی زبان</span>
-              </h1>
-              <p className="max-w-xl text-sm leading-7 text-slate-700 sm:text-base dark:text-muted-foreground">
-                مکالمات واقعی، زبان کاربردی و تمرین شنیداری روزانه به همراه متن
-                کامل اپیزودها برای انگلیسی و آلمانی.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <Button
-                size="lg"
-                onClick={scrollToEpisodes}
-                className="gap-2 rounded-full px-6 shadow-md shadow-primary/25"
-              >
-                <Play className="size-4 fill-current" />
-                شروع به شنیدن
-              </Button>
-
-              <div className="relative w-full max-w-xs">
-                <Search className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
-                <Input
-                  value={searchQuery}
-                  onChange={(e) => {
-                    setSearchQuery(e.target.value);
-                    setCurrentPage(1);
-                  }}
-                  placeholder="جستجو در پادکست‌ها..."
-                  className="h-11 rounded-full border-border/80 bg-white/90 pr-10 text-sm shadow-2xs backdrop-blur-sm dark:bg-card/90"
-                />
-              </div>
-            </div>
+        {/* Rounded Intro & Search Bar */}
+        <div className="relative z-10 mx-auto -mt-3 flex w-[90%] flex-col gap-4 rounded-2xl border border-border/80 bg-card px-5 py-4 shadow-xs sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <div className="space-y-1">
+            <h1 className="flex items-center gap-2 text-lg font-black text-foreground sm:text-xl">
+              <Headphones className="size-5 text-primary" />
+              پادکست‌های تقویت شنیداری زبان
+            </h1>
+            <p className="text-xs text-muted-foreground sm:text-sm">
+              مکالمات واقعی، زبان کاربردی و تمرین شنیداری روزانه همراه با متن
+              کامل اپیزودها.
+            </p>
           </div>
 
-          <div className="hidden lg:col-span-5 lg:block" aria-hidden />
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div className="relative w-full sm:w-64">
+              <Search className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                value={searchQuery}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setCurrentPage(1);
+                }}
+                placeholder="جستجو در پادکست‌ها..."
+                className="h-10 rounded-full pr-10 text-xs sm:text-sm"
+              />
+            </div>
+
+            <Button
+              size="sm"
+              onClick={scrollToEpisodes}
+              className="h-10 gap-1.5 rounded-full px-5"
+            >
+              <Play className="size-3.5 fill-current" />
+              شروع به شنیدن
+            </Button>
+          </div>
         </div>
-      </section>
+      </div>
 
       {/* Filter & Sort Bar */}
       <div
