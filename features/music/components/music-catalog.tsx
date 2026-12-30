@@ -81,19 +81,22 @@ export function MusicCatalog({
   return (
     <div className="w-full">
       {/* Full-Width Hero Banner Flush to Header */}
-      <section className="w-full border-b border-border/80 bg-card shadow-xs">
-        <div className="relative h-[220px] w-full overflow-hidden bg-[#eeeff1] sm:h-[320px] md:h-[400px] lg:h-[460px]">
+      <section className="w-full border-b border-border/60 bg-[#eeeff1]">
+        <div className="relative h-55 w-full overflow-hidden sm:h-[340px] md:h-[440px] lg:h-[540px] xl:h-[640px]">
           <Image
             src="/images/banners/music-section.webp"
             alt="یادگیری زبان با موسیقی و متن آهنگ"
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[center_48%]"
+            className="object-cover object-center"
           />
         </div>
+      </section>
 
-        <div className="mx-auto flex w-[90%] flex-col gap-4 py-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="relative z-10 mx-auto -mt-12 w-[90%] space-y-8 pb-8">
+        {/* Detached Rounded Intro & Search Bar */}
+        <div className="flex flex-col gap-4 rounded-2xl border border-border/80 bg-card px-5 py-4 shadow-md sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div className="space-y-1">
             <h1 className="flex items-center gap-2 text-lg font-black text-foreground sm:text-xl">
               <Music className="size-5 text-primary" />
@@ -134,9 +137,6 @@ export function MusicCatalog({
             </Button>
           </div>
         </div>
-      </section>
-
-      <div className="mx-auto w-[90%] space-y-8 py-8">
 
       {/* Filters */}
       <div ref={listRef} className="space-y-3">
