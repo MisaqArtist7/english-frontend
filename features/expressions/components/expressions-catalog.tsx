@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   Bookmark,
@@ -141,6 +142,83 @@ export function ExpressionsCatalog({
   return (
     <div className="space-y-8">
       {/* Hero Banner */}
+      {!isIdiom ? (
+        <div>
+          <section className="overflow-hidden rounded-3xl border border-border/80 bg-muted/40 shadow-sm">
+            <div className="relative h-[200px] w-full overflow-hidden sm:h-[300px] md:h-[380px] lg:h-[440px]">
+              <Image
+                src="/images/banners/proverbs-section.webp"
+                alt="بنر ضرب‌المثل‌های پرکاربرد انگلیسی و آلمانی"
+                fill
+                priority
+                sizes="90vw"
+                className="object-cover object-center"
+              />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-black/15 to-black/10"
+              />
+            </div>
+          </section>
+
+          <div className="relative z-10 mx-auto -mt-3 flex w-[90%] flex-col gap-4 rounded-2xl border border-border/80 bg-card px-5 py-4 shadow-xs lg:flex-row lg:items-center lg:justify-between lg:px-6">
+            <div className="space-y-1">
+              <h1 className="flex items-center gap-2 text-lg font-black text-foreground sm:text-xl">
+                <Quote className="size-5 text-primary" />
+                ضرب‌المثل‌های پرکاربرد انگلیسی و آلمانی
+              </h1>
+              <p className="text-xs text-muted-foreground sm:text-sm">
+                همراه با معادل فارسی دقیق، تلفظ صوتی و مثال واقعی در جمله.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="relative w-full sm:w-60">
+                <Search className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
+                <Input
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="جستجو در ضرب‌المثل‌ها..."
+                  className="h-10 rounded-full pr-10 text-xs sm:text-sm"
+                />
+              </div>
+
+              <Button
+                type="button"
+                size="sm"
+                variant={practiceMode ? "default" : "outline"}
+                onClick={() => {
+                  setPracticeMode((prev) => !prev);
+                  setRevealedIds([]);
+                }}
+                className="h-10 gap-1.5 rounded-full"
+              >
+                {practiceMode ? (
+                  <>
+                    <Eye className="size-4" />
+                    خروج از تمرین
+                  </>
+                ) : (
+                  <>
+                    <EyeOff className="size-4" />
+                    حالت تمرین
+                  </>
+                )}
+              </Button>
+
+              <Button
+                size="sm"
+                variant="outline"
+                render={<Link href="/idioms" />}
+                className="h-10 gap-1.5 rounded-full"
+              >
+                <Sparkles className="size-3.5" />
+                اصطلاحات
+              </Button>
+            </div>
+          </div>
+        </div>
+      ) : (
       <section className="relative overflow-hidden rounded-3xl border border-primary/15 bg-gradient-to-l from-primary/14 via-primary/6 to-card px-6 py-8 shadow-sm sm:px-10 sm:py-10">
         <div
           aria-hidden
@@ -245,6 +323,7 @@ export function ExpressionsCatalog({
           </div>
         </div>
       </section>
+      )}
 
       {/* Filter Bar */}
       <div className="space-y-3">
