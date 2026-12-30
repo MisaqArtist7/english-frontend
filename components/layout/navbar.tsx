@@ -14,7 +14,6 @@ import {
   Library,
   LogIn,
   LogOut,
-  MessageCircle,
   MessageSquare,
   Music,
   Quote,
@@ -71,12 +70,6 @@ const FREE_RESOURCES_ITEMS = [
     label: "موسیقی و متن آهنگ",
     description: "Lyrics دوزبانه + بازی جای خالی",
     icon: Music,
-  },
-  {
-    href: "/chat",
-    label: "چت تمرین زبان",
-    description: "گروه مکالمه با هم‌سطح‌های خودت",
-    icon: MessageCircle,
   },
 ] as const;
 
