@@ -82,15 +82,14 @@ export function MusicCatalog({
     <div className="space-y-8">
       {/* Hero Banner */}
       <section className="overflow-hidden rounded-3xl border border-border/80 bg-card shadow-sm">
-        <div className="relative flex w-full items-center justify-center bg-[#eeeff1] py-2 sm:py-3">
+        <div className="relative aspect-[2/1] max-h-[600px] w-full overflow-hidden bg-[#eeeff1]">
           <Image
             src="/images/banners/music-section.webp"
             alt="یادگیری زبان با موسیقی و متن آهنگ"
-            width={1920}
-            height={960}
+            fill
             priority
             sizes="90vw"
-            className="h-auto max-h-[380px] w-full object-contain"
+            className="object-cover object-center"
           />
         </div>
 
