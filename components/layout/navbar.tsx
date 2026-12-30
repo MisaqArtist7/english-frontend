@@ -15,6 +15,7 @@ import {
   LogIn,
   LogOut,
   MessageSquare,
+  Music,
   Quote,
   Sparkles,
   UserRound,
@@ -63,6 +64,12 @@ const FREE_RESOURCES_ITEMS = [
     label: "پادکست‌های آموزشی",
     description: "تقویت شنیداری با متن کامل",
     icon: Headphones,
+  },
+  {
+    href: "/music",
+    label: "موسیقی و متن آهنگ",
+    description: "Lyrics دوزبانه + بازی جای خالی",
+    icon: Music,
   },
 ] as const;
 

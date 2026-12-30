@@ -8,6 +8,7 @@ import {
   BookOpen,
   GraduationCap,
   Headphones,
+  Music,
   Quote,
   ShieldCheck,
   Sparkles,
@@ -79,6 +80,13 @@ const PANEL_LINKS: PanelNavItem[] = [
     ownerRole: "instructor",
   },
   {
+    href: "/panel/instructor/music",
+    label: "مدیریت موسیقی‌ها",
+    description: "آپلود آهنگ، متن و ترجمه فارسی",
+    icon: Music,
+    ownerRole: "instructor",
+  },
+  {
     href: "/panel/admin",
     label: "پنل مدیریت (ادمین)",
     description: "تایید فیش‌ها، کوپن‌ها، دیدگاه‌ها و اساتید",
@@ -112,6 +120,13 @@ const PANEL_LINKS: PanelNavItem[] = [
     label: "اصطلاحات و ضرب‌المثل‌ها",
     description: "مدیریت Idioms و Proverbs سایت",
     icon: Quote,
+    ownerRole: "admin",
+  },
+  {
+    href: "/panel/admin/music",
+    label: "مدیریت موسیقی‌ها",
+    description: "آپلود آهنگ، متن، ترجمه و حذف",
+    icon: Music,
     ownerRole: "admin",
   },
   {
