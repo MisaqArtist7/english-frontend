@@ -79,21 +79,21 @@ export function MusicCatalog({
   }
 
   return (
-    <div className="space-y-8">
-      {/* Hero Banner */}
-      <section className="overflow-hidden rounded-3xl border border-border/80 bg-card shadow-sm">
-        <div className="relative aspect-[2/1] max-h-[600px] w-full overflow-hidden bg-[#eeeff1]">
+    <div className="w-full">
+      {/* Full-Width Hero Banner Flush to Header */}
+      <section className="w-full border-b border-border/80 bg-card shadow-xs">
+        <div className="relative h-[220px] w-full overflow-hidden bg-[#eeeff1] sm:h-[320px] md:h-[400px] lg:h-[460px]">
           <Image
             src="/images/banners/music-section.webp"
             alt="یادگیری زبان با موسیقی و متن آهنگ"
             fill
             priority
-            sizes="90vw"
-            className="object-cover object-center"
+            sizes="100vw"
+            className="object-cover object-[center_48%]"
           />
         </div>
 
-        <div className="flex flex-col gap-4 border-t border-border/70 bg-card px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+        <div className="mx-auto flex w-[90%] flex-col gap-4 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
             <h1 className="flex items-center gap-2 text-lg font-black text-foreground sm:text-xl">
               <Music className="size-5 text-primary" />
@@ -135,6 +135,8 @@ export function MusicCatalog({
           </div>
         </div>
       </section>
+
+      <div className="mx-auto w-[90%] space-y-8 py-8">
 
       {/* Filters */}
       <div ref={listRef} className="space-y-3">
@@ -364,6 +366,7 @@ export function MusicCatalog({
           </button>
         </nav>
       )}
+      </div>
     </div>
   );
 }
