@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -112,79 +113,68 @@ export function BooksCatalog({
 
   return (
     <div className="space-y-8">
-      {/* Hero Banner */}
-      <section className="relative overflow-hidden rounded-3xl border border-primary/15 bg-gradient-to-l from-primary/14 via-primary/6 to-card px-6 py-8 shadow-sm sm:px-10 sm:py-10">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-20 -left-16 size-64 rounded-full bg-primary/15 blur-3xl"
-        />
+      {/* Boxed Rounded Hero Banner + Floating Intro/Search Card */}
+      <div>
+        <section className="overflow-hidden rounded-3xl border border-border/80 bg-muted/40 shadow-sm">
+          <div className="relative h-[200px] w-full overflow-hidden sm:h-[300px] md:h-[380px] lg:h-[440px]">
+            <Image
+              src="/images/banners/books-section.webp"
+              alt="بنر کتابخانه و دانلود کتاب‌های آموزشی زبان"
+              fill
+              priority
+              sizes="90vw"
+              className="object-cover object-center"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-black/15 to-black/10"
+            />
+          </div>
+        </section>
 
-        <div className="relative grid items-center gap-8 lg:grid-cols-12">
-          <div className="space-y-5 lg:col-span-8">
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-background/85 px-3.5 py-1.5 text-xs font-semibold text-primary shadow-2xs">
-              <BookMarked className="size-3.5" />
-              <span>کتابخانه رایگان زبان • PDF و نسخه صوتی</span>
-            </div>
-
-            <div className="space-y-3">
-              <h1 className="text-3xl font-black tracking-tight text-foreground sm:text-4xl">
-                دانلود کتاب‌های{" "}
-                <span className="text-primary">انگلیسی و آلمانی</span>
-              </h1>
-              <p className="max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
-                مجموعه گلچین‌شده از داستان‌های سطح‌بندی‌شده (A1 تا C2)، منابع
-                آیلتس، گرامر و واژگان برای تقویت مهارت خواندن.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <Button
-                size="lg"
-                onClick={() =>
-                  listRef.current?.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start",
-                  })
-                }
-                className="gap-2 rounded-full px-6 shadow-md shadow-primary/25"
-              >
-                <BookOpen className="size-4" />
-                مشاهده کتاب‌ها
-              </Button>
-
-              <div className="relative w-full max-w-xs">
-                <Search className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
-                <Input
-                  value={query}
-                  onChange={(e) => {
-                    setQuery(e.target.value);
-                    setCurrentPage(1);
-                  }}
-                  placeholder="جستجو در نام کتاب یا نویسنده..."
-                  className="h-11 rounded-full border-border/80 bg-background/90 pr-10 text-sm"
-                />
-              </div>
-            </div>
+        {/* Rounded Intro & Search Bar */}
+        <div className="relative z-10 mx-auto -mt-3 flex w-[90%] flex-col gap-4 rounded-2xl border border-border/80 bg-card px-5 py-4 shadow-xs sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <div className="space-y-1">
+            <h1 className="flex items-center gap-2 text-lg font-black text-foreground sm:text-xl">
+              <BookMarked className="size-5 text-primary" />
+              دانلود کتاب‌های آموزشی زبان
+            </h1>
+            <p className="text-xs text-muted-foreground sm:text-sm">
+              مجموعه داستان‌های سطح‌بندی‌شده (A1 تا C2)، منابع آیلتس، گرامر و
+              واژگان با فرمت PDF و نسخه صوتی.
+            </p>
           </div>
 
-          <div className="hidden lg:col-span-4 lg:flex lg:justify-end">
-            <div className="grid w-full max-w-xs grid-cols-2 gap-3">
-              <div className="rounded-2xl border border-primary/20 bg-card/90 p-4 shadow-sm">
-                <BookOpen className="size-6 text-primary" />
-                <p className="mt-2 text-xl font-black text-foreground">
-                  {books.length}+
-                </p>
-                <p className="text-xs text-muted-foreground">کتاب آماده دانلود</p>
-              </div>
-              <div className="rounded-2xl border border-primary/20 bg-card/90 p-4 shadow-sm">
-                <Download className="size-6 text-primary" />
-                <p className="mt-2 text-xl font-black text-foreground">رایگان</p>
-                <p className="text-xs text-muted-foreground">فرمت PDF / EPUB</p>
-              </div>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div className="relative w-full sm:w-64">
+              <Search className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setCurrentPage(1);
+                }}
+                placeholder="جستجو در نام کتاب یا نویسنده..."
+                className="h-10 rounded-full pr-10 text-xs sm:text-sm"
+              />
             </div>
+
+            <Button
+              size="sm"
+              onClick={() =>
+                listRef.current?.scrollIntoView({
+                  behavior: "smooth",
+                  block: "start",
+                })
+              }
+              className="h-10 gap-1.5 rounded-full px-5"
+            >
+              <BookOpen className="size-4" />
+              مشاهده کتاب‌ها
+            </Button>
           </div>
         </div>
-      </section>
+      </div>
 
       {/* Filters */}
       <div ref={listRef} className="space-y-3">
