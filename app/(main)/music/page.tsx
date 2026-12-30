@@ -11,5 +11,9 @@ export const metadata: Metadata = {
 export default async function MusicPage() {
   const { data, isMock } = await getSongs();
 
-  return <MusicCatalog songs={data} isMock={isMock} />;
+  return (
+    <div className="mx-auto w-[90%] py-8">
+      <MusicCatalog songs={data} isMock={isMock} />
+    </div>
+  );
 }

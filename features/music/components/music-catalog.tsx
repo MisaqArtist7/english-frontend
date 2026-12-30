@@ -79,24 +79,28 @@ export function MusicCatalog({
   }
 
   return (
-    <div className="w-full">
-      {/* Full-Width Hero Banner Flush to Header */}
-      <section className="w-full border-b border-border/60 bg-[#eeeff1]">
-        <div className="relative h-55 w-full overflow-hidden sm:h-[340px] md:h-[440px] lg:h-[540px] xl:h-[640px]">
-          <Image
-            src="/images/banners/music-section.webp"
-            alt="یادگیری زبان با موسیقی و متن آهنگ"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-        </div>
-      </section>
+    <div className="space-y-8">
+      {/* Boxed Rounded Hero Banner + Floating Intro/Search Card */}
+      <div>
+        <section className="overflow-hidden rounded-3xl border border-border/80 bg-[#eeeff1] shadow-sm">
+          <div className="relative h-[200px] w-full overflow-hidden sm:h-[300px] md:h-[380px] lg:h-[440px]">
+            <Image
+              src="/images/banners/music-section.webp"
+              alt="یادگیری زبان با موسیقی و متن آهنگ"
+              fill
+              priority
+              sizes="90vw"
+              className="object-cover object-center"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-black/15 to-black/10"
+            />
+          </div>
+        </section>
 
-      <div className="relative z-10 mx-auto -mt-12 w-[90%] space-y-8 pb-8">
-        {/* Detached Rounded Intro & Search Bar */}
-        <div className="flex flex-col gap-4 rounded-2xl border border-border/80 bg-card px-5 py-4 shadow-md sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        {/* Floating Rounded Intro & Search Bar */}
+        <div className="relative z-10 mx-auto -mt-10 flex w-[94%] flex-col gap-4 rounded-2xl border border-border/80 bg-card px-5 py-4 shadow-md sm:-mt-12 sm:w-[92%] sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div className="space-y-1">
             <h1 className="flex items-center gap-2 text-lg font-black text-foreground sm:text-xl">
               <Music className="size-5 text-primary" />
@@ -137,6 +141,7 @@ export function MusicCatalog({
             </Button>
           </div>
         </div>
+      </div>
 
       {/* Filters */}
       <div ref={listRef} className="space-y-3">
@@ -366,7 +371,6 @@ export function MusicCatalog({
           </button>
         </nav>
       )}
-      </div>
     </div>
   );
 }
