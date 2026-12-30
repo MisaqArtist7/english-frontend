@@ -99,8 +99,8 @@ export function MusicCatalog({
           </div>
         </section>
 
-        {/* Floating Rounded Intro & Search Bar */}
-        <div className="relative z-10 mx-auto -mt-10 flex w-[94%] flex-col gap-4 rounded-2xl border border-border/80 bg-card px-5 py-4 shadow-md sm:-mt-12 sm:w-[92%] sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        {/* Rounded Intro & Search Bar */}
+        <div className="relative z-10 mx-auto -mt-3 flex w-[90%] flex-col gap-4 rounded-2xl border border-border/80 bg-card px-5 py-4 shadow-xs sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div className="space-y-1">
             <h1 className="flex items-center gap-2 text-lg font-black text-foreground sm:text-xl">
               <Music className="size-5 text-primary" />
