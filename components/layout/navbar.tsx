@@ -90,37 +90,7 @@ function NavLinks() {
 
   return (
     <nav className="hidden items-center gap-1 lg:flex">
-      {siteConfig.navItems
-        .filter((item) => item.href !== "/podcasts")
-        .map((item) => {
-          const isActive = pathname.startsWith(item.href);
-          const Icon = NAV_ICONS[item.href];
-
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={cn(
-                "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-medium transition-all xl:px-3.5 xl:text-sm",
-                isActive
-                  ? "bg-primary/12 text-primary shadow-2xs"
-                  : "text-muted-foreground hover:bg-muted hover:text-foreground",
-              )}
-            >
-              {Icon && (
-                <Icon
-                  className={cn(
-                    "size-4 shrink-0",
-                    isActive ? "text-primary" : "text-muted-foreground",
-                  )}
-                />
-              )}
-              <span>{item.label}</span>
-            </Link>
-          );
-        })}
-
-      {/* Free Resources Dropdown */}
+      {/* Free Resources Dropdown (First for high visibility) */}
       <div
         className="relative"
         onMouseEnter={() => setResourcesOpen(true)}
@@ -189,6 +159,36 @@ function NavLinks() {
           </div>
         )}
       </div>
+
+      {siteConfig.navItems
+        .filter((item) => item.href !== "/podcasts")
+        .map((item) => {
+          const isActive = pathname.startsWith(item.href);
+          const Icon = NAV_ICONS[item.href];
+
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={cn(
+                "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-medium transition-all xl:px-3.5 xl:text-sm",
+                isActive
+                  ? "bg-primary/12 text-primary shadow-2xs"
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground",
+              )}
+            >
+              {Icon && (
+                <Icon
+                  className={cn(
+                    "size-4 shrink-0",
+                    isActive ? "text-primary" : "text-muted-foreground",
+                  )}
+                />
+              )}
+              <span>{item.label}</span>
+            </Link>
+          );
+        })}
     </nav>
   );
 }
