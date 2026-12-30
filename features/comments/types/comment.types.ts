@@ -1,4 +1,4 @@
-export type CommentableType = "course" | "podcast";
+export type CommentableType = "course" | "podcast" | "book";
 
 export interface CommentItem {
   id: number;

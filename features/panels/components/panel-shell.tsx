@@ -4,9 +4,11 @@ import { Suspense, useEffect, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
+  BookMarked,
   BookOpen,
   GraduationCap,
   Headphones,
+  Quote,
   ShieldCheck,
   Sparkles,
   UserCircle2,
@@ -63,6 +65,20 @@ const PANEL_LINKS: PanelNavItem[] = [
     ownerRole: "instructor",
   },
   {
+    href: "/panel/instructor/books",
+    label: "مدیریت کتابخانه",
+    description: "آپلود کتاب‌های PDF/EPUB و فایل صوتی",
+    icon: BookMarked,
+    ownerRole: "instructor",
+  },
+  {
+    href: "/panel/instructor/expressions",
+    label: "اصطلاحات و ضرب‌المثل‌ها",
+    description: "ثبت و ویرایش Idioms و Proverbs",
+    icon: Quote,
+    ownerRole: "instructor",
+  },
+  {
     href: "/panel/admin",
     label: "پنل مدیریت (ادمین)",
     description: "تایید فیش‌ها، کوپن‌ها، دیدگاه‌ها و اساتید",
@@ -82,6 +98,20 @@ const PANEL_LINKS: PanelNavItem[] = [
     label: "مدیریت پادکست‌ها",
     description: "افزودن، ویرایش، انتشار و حذف پادکست‌ها",
     icon: Headphones,
+    ownerRole: "admin",
+  },
+  {
+    href: "/panel/admin/books",
+    label: "مدیریت کتابخانه",
+    description: "آپلود، ویرایش، انتشار و حذف کتاب‌ها",
+    icon: BookMarked,
+    ownerRole: "admin",
+  },
+  {
+    href: "/panel/admin/expressions",
+    label: "اصطلاحات و ضرب‌المثل‌ها",
+    description: "مدیریت Idioms و Proverbs سایت",
+    icon: Quote,
     ownerRole: "admin",
   },
   {

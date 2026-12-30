@@ -5,14 +5,17 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Bell,
+  BookMarked,
   BookOpen,
   ChevronDown,
   ClipboardCheck,
   Headphones,
   LayoutDashboard,
+  Library,
   LogIn,
   LogOut,
   MessageSquare,
+  Quote,
   Sparkles,
   UserRound,
   Users,
@@ -36,38 +39,142 @@ const NAV_ICONS: Record<string, LucideIcon> = {
   "/instructors": Users,
 };
 
+const FREE_RESOURCES_ITEMS = [
+  {
+    href: "/books",
+    label: "دانلود کتاب‌ها",
+    description: "کتاب‌های داستان، آیلتس و گرامر (PDF)",
+    icon: BookMarked,
+  },
+  {
+    href: "/idioms",
+    label: "اصطلاحات پرکاربرد",
+    description: "Idioms با تلفظ صوتی و مثال",
+    icon: Sparkles,
+  },
+  {
+    href: "/proverbs",
+    label: "ضرب‌المثل‌ها",
+    description: "Proverbs همراه با معادل فارسی",
+    icon: Quote,
+  },
+  {
+    href: "/podcasts",
+    label: "پادکست‌های آموزشی",
+    description: "تقویت شنیداری با متن کامل",
+    icon: Headphones,
+  },
+] as const;
+
 function NavLinks() {
   const pathname = usePathname();
+  const [resourcesOpen, setResourcesOpen] = useState(false);
+
+  const isResourcesActive = FREE_RESOURCES_ITEMS.some((item) =>
+    pathname.startsWith(item.href),
+  );
 
   return (
     <nav className="hidden items-center gap-1 lg:flex">
-      {siteConfig.navItems.map((item) => {
-        const isActive = pathname.startsWith(item.href);
-        const Icon = NAV_ICONS[item.href];
+      {siteConfig.navItems
+        .filter((item) => item.href !== "/podcasts")
+        .map((item) => {
+          const isActive = pathname.startsWith(item.href);
+          const Icon = NAV_ICONS[item.href];
 
-        return (
-          <Link
-            key={item.href}
-            href={item.href}
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={cn(
+                "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-medium transition-all xl:px-3.5 xl:text-sm",
+                isActive
+                  ? "bg-primary/12 text-primary shadow-2xs"
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground",
+              )}
+            >
+              {Icon && (
+                <Icon
+                  className={cn(
+                    "size-4 shrink-0",
+                    isActive ? "text-primary" : "text-muted-foreground",
+                  )}
+                />
+              )}
+              <span>{item.label}</span>
+            </Link>
+          );
+        })}
+
+      {/* Free Resources Dropdown */}
+      <div
+        className="relative"
+        onMouseEnter={() => setResourcesOpen(true)}
+        onMouseLeave={() => setResourcesOpen(false)}
+      >
+        <button
+          type="button"
+          onClick={() => setResourcesOpen((prev) => !prev)}
+          className={cn(
+            "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-medium transition-all xl:px-3.5 xl:text-sm",
+            isResourcesActive || resourcesOpen
+              ? "bg-primary/12 text-primary shadow-2xs"
+              : "text-muted-foreground hover:bg-muted hover:text-foreground",
+          )}
+        >
+          <Library className="size-4 shrink-0" />
+          <span>منابع رایگان</span>
+          <ChevronDown
             className={cn(
-              "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-medium transition-all xl:px-3.5 xl:text-sm",
-              isActive
-                ? "bg-primary/12 text-primary shadow-2xs"
-                : "text-muted-foreground hover:bg-muted hover:text-foreground",
+              "size-3.5 transition-transform",
+              resourcesOpen && "rotate-180",
             )}
-          >
-            {Icon && (
-              <Icon
-                className={cn(
-                  "size-4 shrink-0",
-                  isActive ? "text-primary" : "text-muted-foreground",
-                )}
-              />
-            )}
-            <span>{item.label}</span>
-          </Link>
-        );
-      })}
+          />
+        </button>
+
+        {resourcesOpen && (
+          <div className="absolute top-full right-0 z-50 w-72 pt-2">
+            <div className="space-y-1 rounded-2xl border border-border bg-popover p-2 shadow-xl">
+              {FREE_RESOURCES_ITEMS.map((item) => {
+                const Icon = item.icon;
+                const active = pathname.startsWith(item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setResourcesOpen(false)}
+                    className={cn(
+                      "flex items-start gap-3 rounded-xl p-2.5 transition-colors",
+                      active
+                        ? "bg-primary/10 text-primary"
+                        : "hover:bg-muted",
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        "flex size-8 shrink-0 items-center justify-center rounded-lg",
+                        active
+                          ? "bg-primary text-primary-foreground"
+                          : "bg-primary/10 text-primary",
+                      )}
+                    >
+                      <Icon className="size-4" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold text-foreground">
+                        {item.label}
+                      </p>
+                      <p className="text-[11px] text-muted-foreground">
+                        {item.description}
+                      </p>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </div>
     </nav>
   );
 }
