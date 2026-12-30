@@ -36,7 +36,7 @@ export const MOCK_LIVE_CLASSES: LiveClassItem[] = [
       user: {
         id: 3,
         fullName: "سارا محمدی",
-        avatarUrl: "/images/instructor-sara.jpg",
+        avatarUrl: "/images/instructors/instructor-sara.jpg",
       },
     },
   },
@@ -72,7 +72,7 @@ export const MOCK_LIVE_CLASSES: LiveClassItem[] = [
       user: {
         id: 5,
         fullName: "نیلوفر کریمی",
-        avatarUrl: "/images/instructor-niloufar.jpg",
+        avatarUrl: "/images/instructors/instructor-niloufar.jpg",
       },
     },
   },
@@ -108,7 +108,7 @@ export const MOCK_LIVE_CLASSES: LiveClassItem[] = [
       user: {
         id: 4,
         fullName: "امیر حسینی",
-        avatarUrl: "/images/instructor-amir.jpg",
+        avatarUrl: "/images/instructors/instructor-amir.jpg",
       },
     },
   },

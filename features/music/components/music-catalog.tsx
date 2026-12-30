@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ChevronLeft,
@@ -80,64 +81,57 @@ export function MusicCatalog({
   return (
     <div className="space-y-8">
       {/* Hero Banner */}
-      <section className="relative overflow-hidden rounded-3xl border border-primary/15 bg-gradient-to-l from-primary/14 via-primary/6 to-card px-6 py-8 shadow-sm sm:px-10 sm:py-10">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-20 -left-16 size-64 rounded-full bg-primary/15 blur-3xl"
-        />
+      <section className="overflow-hidden rounded-3xl border border-border/80 bg-card shadow-sm">
+        <div className="relative aspect-[2/1] max-h-[380px] w-full overflow-hidden bg-muted/30">
+          <Image
+            src="/images/banners/music-section.webp"
+            alt="یادگیری زبان با موسیقی و متن آهنگ"
+            fill
+            priority
+            sizes="90vw"
+            className="object-cover object-center"
+          />
+        </div>
 
-        <div className="relative grid items-center gap-8 lg:grid-cols-12">
-          <div className="space-y-5 lg:col-span-8">
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-background/85 px-3.5 py-1.5 text-xs font-semibold text-primary">
-              <Music className="size-3.5" />
-              <span>یادگیری زبان با موسیقی • متن دوزبانه + بازی جای خالی</span>
-            </div>
-
-            <div className="space-y-3">
-              <h1 className="text-3xl font-black tracking-tight text-foreground sm:text-4xl">
-                یادگیری زبان با{" "}
-                <span className="text-primary">موسیقی و ترجمه آهنگ</span>
-              </h1>
-              <p className="max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
-                آهنگ‌های انگلیسی و آلمانی را همراه با متن کامل (Lyrics)، ترجمه
-                فارسی خط‌به‌خط، تغییر سرعت پخش و بازی شنیداری جای خالی گوش بدهید.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <Button
-                size="lg"
-                onClick={() =>
-                  listRef.current?.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start",
-                  })
-                }
-                className="gap-2 rounded-full px-6 shadow-md shadow-primary/25"
-              >
-                <Play className="size-4 fill-current" />
-                شروع به شنیدن
-              </Button>
-
-              <div className="relative w-full max-w-xs">
-                <Search className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
-                <Input
-                  value={query}
-                  onChange={(e) => {
-                    setQuery(e.target.value);
-                    setCurrentPage(1);
-                  }}
-                  placeholder="جستجو در نام آهنگ یا خواننده..."
-                  className="h-11 rounded-full border-border/80 bg-background/90 pr-10 text-sm"
-                />
-              </div>
-            </div>
+        <div className="flex flex-col gap-4 border-t border-border/70 bg-card px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+          <div className="space-y-1">
+            <h1 className="flex items-center gap-2 text-lg font-black text-foreground sm:text-xl">
+              <Music className="size-5 text-primary" />
+              یادگیری زبان با موسیقی و متن دوزبانه
+            </h1>
+            <p className="text-xs text-muted-foreground sm:text-sm">
+              آهنگ‌های انگلیسی و آلمانی با ترجمه فارسی خط‌به‌خط، تغییر سرعت پخش و
+              بازی جای خالی.
+            </p>
           </div>
 
-          <div className="hidden lg:col-span-4 lg:flex lg:justify-end">
-            <div className="flex size-36 items-center justify-center rounded-full border-4 border-primary/25 bg-gradient-to-br from-primary/20 via-primary/10 to-card shadow-xl shadow-primary/15">
-              <Disc3 className="size-16 animate-spin text-primary [animation-duration:9s]" />
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div className="relative w-full sm:w-64">
+              <Search className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setCurrentPage(1);
+                }}
+                placeholder="جستجو در نام آهنگ یا خواننده..."
+                className="h-10 rounded-full pr-10 text-xs sm:text-sm"
+              />
             </div>
+
+            <Button
+              size="sm"
+              onClick={() =>
+                listRef.current?.scrollIntoView({
+                  behavior: "smooth",
+                  block: "start",
+                })
+              }
+              className="h-10 gap-1.5 rounded-full px-5"
+            >
+              <Play className="size-3.5 fill-current" />
+              شروع به شنیدن
+            </Button>
           </div>
         </div>
       </section>

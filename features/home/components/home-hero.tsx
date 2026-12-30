@@ -110,7 +110,7 @@ export function HomeHero({
           <div className="relative flex justify-center lg:col-span-6">
             <div className="relative w-full max-w-xl overflow-hidden rounded-3xl border border-border/60 bg-card p-3 shadow-lg shadow-primary/5">
               <Image
-                src="/images/hojjat.webp"
+                src="/images/hero/hojjat.webp"
                 alt="حجت پور همتی، مدرس زبان انگلیسی و آلمانی"
                 width={1024}
                 height={768}
