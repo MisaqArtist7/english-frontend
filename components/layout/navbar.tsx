@@ -50,8 +50,8 @@ const FREE_RESOURCES_ITEMS = [
   },
   {
     href: "/idioms",
-    label: "اصطلاحات پرکاربرد",
-    description: "Idioms با تلفظ صوتی و مثال",
+    label: "اصطلاحات و عبارات (Chunks)",
+    description: "Idioms & Chunks با تلفظ و مثال",
     icon: Sparkles,
   },
   {

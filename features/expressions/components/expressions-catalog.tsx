@@ -213,7 +213,7 @@ export function ExpressionsCatalog({
                 className="h-10 gap-1.5 rounded-full"
               >
                 <Sparkles className="size-3.5" />
-                اصطلاحات
+                اصطلاحات و عبارات (Chunks)
               </Button>
             </div>
           </div>
@@ -235,7 +235,7 @@ export function ExpressionsCatalog({
               )}
               <span>
                 {isIdiom
-                  ? "اصطلاحات کاربردی با تلفظ و مثال واقعی"
+                  ? "اصطلاحات و عبارات آماده مکالمه (Idioms & Chunks)"
                   : "ضرب‌المثل‌های پرکاربرد با معادل فارسی"}
               </span>
             </div>
@@ -244,8 +244,8 @@ export function ExpressionsCatalog({
               <h1 className="text-3xl font-black tracking-tight text-foreground sm:text-4xl">
                 {isIdiom ? (
                   <>
-                    اصطلاحات پرکاربرد{" "}
-                    <span className="text-primary">انگلیسی و آلمانی</span>
+                    اصطلاحات و عبارات پرکاربرد{" "}
+                    <span className="text-primary">(Idioms &amp; Chunks)</span>
                   </>
                 ) : (
                   <>
@@ -256,7 +256,7 @@ export function ExpressionsCatalog({
               </h1>
               <p className="max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
                 {isIdiom
-                  ? "مثل یک بومی‌زبان صحبت کنید! هر اصطلاح همراه با تلفظ صوتی، معنی دقیق فارسی و مثال واقعی در جمله."
+                  ? "مثل یک بومی‌زبان صحبت کنید! اصطلاحات مجازی و عبارات آماده مکالمه (Chunks) همراه با تلفظ صوتی، معنی فارسی و مثال واقعی."
                   : "زیباترین ضرب‌المثل‌های زبان انگلیسی و آلمانی همراه با معادل فارسی دقیق، تلفظ صوتی و کاربرد در مکالمه."}
               </p>
             </div>
@@ -309,7 +309,7 @@ export function ExpressionsCatalog({
               className="gap-1.5 rounded-full"
             >
               <Sparkles className="size-3.5" />
-              اصطلاحات (Idioms)
+              اصطلاحات و عبارات (Idioms &amp; Chunks)
             </Button>
             <Button
               size="sm"

@@ -3,9 +3,9 @@ import { ExpressionsCatalog } from "@/features/expressions/components/expression
 import { getExpressions } from "@/features/expressions/services/expression.service";
 
 export const metadata: Metadata = {
-  title: "اصطلاحات پرکاربرد انگلیسی و آلمانی | وکالین",
+  title: "اصطلاحات و عبارات پرکاربرد (Idioms & Chunks) | وکالین",
   description:
-    "یادگیری پرکاربردترین اصطلاحات (Idioms) انگلیسی و آلمانی همراه با تلفظ صوتی، معنی فارسی و مثال کاربردی.",
+    "یادگیری پرکاربردترین اصطلاحات و عبارات آماده مکالمه (Idioms & Chunks) انگلیسی و آلمانی همراه با تلفظ صوتی، معنی فارسی و مثال کاربردی.",
 };
 
 export default async function IdiomsPage() {
