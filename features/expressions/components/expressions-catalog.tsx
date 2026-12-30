@@ -139,73 +139,103 @@ export function ExpressionsCatalog({
     setOnlySaved(false);
   }
 
+  const bannerSrc = isIdiom
+    ? "/images/banners/idioms&chunks-section.webp"
+    : "/images/banners/proverbs-section.webp";
+
   return (
     <div className="space-y-8">
-      {/* Hero Banner */}
-      {!isIdiom ? (
-        <div>
-          <section className="overflow-hidden rounded-3xl border border-border/80 bg-muted/40 shadow-sm">
-            <div className="relative h-[200px] w-full overflow-hidden sm:h-[300px] md:h-[380px] lg:h-[440px]">
-              <Image
-                src="/images/banners/proverbs-section.webp"
-                alt="بنر ضرب‌المثل‌های پرکاربرد انگلیسی و آلمانی"
-                fill
-                priority
-                sizes="90vw"
-                className="object-cover object-center"
-              />
-              <div
-                aria-hidden
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-black/15 to-black/10"
-              />
-            </div>
-          </section>
+      {/* Boxed Rounded Hero Banner + Floating Intro/Search Card */}
+      <div>
+        <section className="overflow-hidden rounded-3xl border border-border/80 bg-muted/40 shadow-sm">
+          <div className="relative h-[200px] w-full overflow-hidden sm:h-[300px] md:h-[380px] lg:h-[440px]">
+            <Image
+              src={bannerSrc}
+              alt={
+                isIdiom
+                  ? "بنر اصطلاحات و عبارات پرکاربرد (Idioms & Chunks)"
+                  : "بنر ضرب‌المثل‌های پرکاربرد انگلیسی و آلمانی"
+              }
+              fill
+              priority
+              sizes="90vw"
+              className="object-cover object-center"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-black/15 to-black/10"
+            />
+          </div>
+        </section>
 
-          <div className="relative z-10 mx-auto -mt-3 flex w-[90%] flex-col gap-4 rounded-2xl border border-border/80 bg-card px-5 py-4 shadow-xs lg:flex-row lg:items-center lg:justify-between lg:px-6">
-            <div className="space-y-1">
-              <h1 className="flex items-center gap-2 text-lg font-black text-foreground sm:text-xl">
+        <div className="relative z-10 mx-auto -mt-3 flex w-[90%] flex-col gap-4 rounded-2xl border border-border/80 bg-card px-5 py-4 shadow-xs lg:flex-row lg:items-center lg:justify-between lg:px-6">
+          <div className="space-y-1">
+            <h1 className="flex items-center gap-2 text-lg font-black text-foreground sm:text-xl">
+              {isIdiom ? (
+                <Sparkles className="size-5 text-primary" />
+              ) : (
                 <Quote className="size-5 text-primary" />
-                ضرب‌المثل‌های پرکاربرد انگلیسی و آلمانی
-              </h1>
-              <p className="text-xs text-muted-foreground sm:text-sm">
-                همراه با معادل فارسی دقیق، تلفظ صوتی و مثال واقعی در جمله.
-              </p>
+              )}
+              {isIdiom
+                ? "اصطلاحات و عبارات پرکاربرد (Idioms & Chunks)"
+                : "ضرب‌المثل‌های پرکاربرد انگلیسی و آلمانی"}
+            </h1>
+            <p className="text-xs text-muted-foreground sm:text-sm">
+              {isIdiom
+                ? "اصطلاحات مجازی و عبارات آماده مکالمه همراه با تلفظ صوتی، معنی فارسی و مثال واقعی."
+                : "همراه با معادل فارسی دقیق، تلفظ صوتی و مثال واقعی در جمله."}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div className="relative w-full sm:w-60">
+              <Search className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={
+                  isIdiom
+                    ? "جستجو در اصطلاحات و عبارات..."
+                    : "جستجو در ضرب‌المثل‌ها..."
+                }
+                className="h-10 rounded-full pr-10 text-xs sm:text-sm"
+              />
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
-              <div className="relative w-full sm:w-60">
-                <Search className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
-                <Input
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="جستجو در ضرب‌المثل‌ها..."
-                  className="h-10 rounded-full pr-10 text-xs sm:text-sm"
-                />
-              </div>
+            <Button
+              type="button"
+              size="sm"
+              variant={practiceMode ? "default" : "outline"}
+              onClick={() => {
+                setPracticeMode((prev) => !prev);
+                setRevealedIds([]);
+              }}
+              className="h-10 gap-1.5 rounded-full"
+            >
+              {practiceMode ? (
+                <>
+                  <Eye className="size-4" />
+                  خروج از تمرین
+                </>
+              ) : (
+                <>
+                  <EyeOff className="size-4" />
+                  حالت تمرین
+                </>
+              )}
+            </Button>
 
+            {isIdiom ? (
               <Button
-                type="button"
                 size="sm"
-                variant={practiceMode ? "default" : "outline"}
-                onClick={() => {
-                  setPracticeMode((prev) => !prev);
-                  setRevealedIds([]);
-                }}
+                variant="outline"
+                render={<Link href="/proverbs" />}
                 className="h-10 gap-1.5 rounded-full"
               >
-                {practiceMode ? (
-                  <>
-                    <Eye className="size-4" />
-                    خروج از تمرین
-                  </>
-                ) : (
-                  <>
-                    <EyeOff className="size-4" />
-                    حالت تمرین
-                  </>
-                )}
+                <Quote className="size-3.5" />
+                ضرب‌المثل‌ها
               </Button>
-
+            ) : (
               <Button
                 size="sm"
                 variant="outline"
@@ -215,115 +245,10 @@ export function ExpressionsCatalog({
                 <Sparkles className="size-3.5" />
                 اصطلاحات و عبارات (Chunks)
               </Button>
-            </div>
+            )}
           </div>
         </div>
-      ) : (
-      <section className="relative overflow-hidden rounded-3xl border border-primary/15 bg-gradient-to-l from-primary/14 via-primary/6 to-card px-6 py-8 shadow-sm sm:px-10 sm:py-10">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-20 -left-16 size-64 rounded-full bg-primary/15 blur-3xl"
-        />
-
-        <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-          <div className="space-y-4">
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-background/85 px-3.5 py-1.5 text-xs font-semibold text-primary">
-              {isIdiom ? (
-                <Sparkles className="size-3.5" />
-              ) : (
-                <Quote className="size-3.5" />
-              )}
-              <span>
-                {isIdiom
-                  ? "اصطلاحات و عبارات آماده مکالمه (Idioms & Chunks)"
-                  : "ضرب‌المثل‌های پرکاربرد با معادل فارسی"}
-              </span>
-            </div>
-
-            <div className="space-y-2">
-              <h1 className="text-3xl font-black tracking-tight text-foreground sm:text-4xl">
-                {isIdiom ? (
-                  <>
-                    اصطلاحات و عبارات پرکاربرد{" "}
-                    <span className="text-primary">(Idioms &amp; Chunks)</span>
-                  </>
-                ) : (
-                  <>
-                    ضرب‌المثل‌های پرکاربرد{" "}
-                    <span className="text-primary">انگلیسی و آلمانی</span>
-                  </>
-                )}
-              </h1>
-              <p className="max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
-                {isIdiom
-                  ? "مثل یک بومی‌زبان صحبت کنید! اصطلاحات مجازی و عبارات آماده مکالمه (Chunks) همراه با تلفظ صوتی، معنی فارسی و مثال واقعی."
-                  : "زیباترین ضرب‌المثل‌های زبان انگلیسی و آلمانی همراه با معادل فارسی دقیق، تلفظ صوتی و کاربرد در مکالمه."}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="relative w-full max-w-sm">
-                <Search className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
-                <Input
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder={
-                    isIdiom
-                      ? "جستجو در اصطلاحات یا معنی فارسی..."
-                      : "جستجو در ضرب‌المثل‌ها یا معادل فارسی..."
-                  }
-                  className="h-11 rounded-full border-border/80 bg-background/90 pr-10 text-sm"
-                />
-              </div>
-
-              <Button
-                type="button"
-                variant={practiceMode ? "default" : "outline"}
-                onClick={() => {
-                  setPracticeMode((prev) => !prev);
-                  setRevealedIds([]);
-                }}
-                className="h-11 gap-2 rounded-full"
-              >
-                {practiceMode ? (
-                  <>
-                    <Eye className="size-4" />
-                    خروج از حالت تمرین
-                  </>
-                ) : (
-                  <>
-                    <EyeOff className="size-4" />
-                    حالت تمرین (مخفی کردن معنی)
-                  </>
-                )}
-              </Button>
-            </div>
-          </div>
-
-          {/* Quick Switch between Idioms & Proverbs */}
-          <div className="flex shrink-0 flex-row gap-2 lg:flex-col">
-            <Button
-              size="sm"
-              variant={isIdiom ? "default" : "outline"}
-              render={<Link href="/idioms" />}
-              className="gap-1.5 rounded-full"
-            >
-              <Sparkles className="size-3.5" />
-              اصطلاحات و عبارات (Idioms &amp; Chunks)
-            </Button>
-            <Button
-              size="sm"
-              variant={!isIdiom ? "default" : "outline"}
-              render={<Link href="/proverbs" />}
-              className="gap-1.5 rounded-full"
-            >
-              <Quote className="size-3.5" />
-              ضرب‌المثل‌ها (Proverbs)
-            </Button>
-          </div>
-        </div>
-      </section>
-      )}
+      </div>
 
       {/* Filter Bar */}
       <div className="space-y-3">
