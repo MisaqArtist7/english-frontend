@@ -30,7 +30,7 @@ const FREE_RESOURCES = [
     imagePosition: "object-center",
     icon: Headphones,
     iconBg:
-      "bg-sky-500/12 text-sky-600 dark:text-sky-400 group-hover:bg-sky-500 group-hover:text-white",
+      "bg-sky-700/12 text-sky-700 dark:text-sky-400 group-hover:bg-sky-700 group-hover:text-white",
   },
   {
     title: "کتاب‌های داستانی",
@@ -40,7 +40,7 @@ const FREE_RESOURCES = [
     imagePosition: "object-center",
     icon: BookOpen,
     iconBg:
-      "bg-emerald-500/12 text-emerald-600 dark:text-emerald-400 group-hover:bg-emerald-500 group-hover:text-white",
+      "bg-emerald-700/12 text-emerald-700 dark:text-emerald-400 group-hover:bg-emerald-700 group-hover:text-white",
   },
   {
     title: "فلش‌کارت واژگان",
@@ -50,7 +50,7 @@ const FREE_RESOURCES = [
     imagePosition: "object-[50%_60%]",
     icon: Layers,
     iconBg:
-      "bg-amber-500/12 text-amber-600 dark:text-amber-400 group-hover:bg-amber-500 group-hover:text-white",
+      "bg-amber-700/12 text-amber-700 dark:text-amber-400 group-hover:bg-amber-700 group-hover:text-white",
   },
   {
     title: "اصطلاحات و Chunks",
@@ -60,7 +60,7 @@ const FREE_RESOURCES = [
     imagePosition: "object-center",
     icon: Sparkles,
     iconBg:
-      "bg-violet-500/12 text-violet-600 dark:text-violet-400 group-hover:bg-violet-500 group-hover:text-white",
+      "bg-violet-700/12 text-violet-700 dark:text-violet-400 group-hover:bg-violet-700 group-hover:text-white",
   },
   {
     title: "ضرب‌المثل‌ها",
@@ -70,7 +70,7 @@ const FREE_RESOURCES = [
     imagePosition: "object-center",
     icon: Quote,
     iconBg:
-      "bg-rose-500/12 text-rose-600 dark:text-rose-400 group-hover:bg-rose-500 group-hover:text-white",
+      "bg-rose-700/12 text-rose-700 dark:text-rose-400 group-hover:bg-rose-700 group-hover:text-white",
   },
   {
     title: "موسیقی با متن",
@@ -80,7 +80,7 @@ const FREE_RESOURCES = [
     imagePosition: "object-center",
     icon: Music,
     iconBg:
-      "bg-fuchsia-500/12 text-fuchsia-600 dark:text-fuchsia-400 group-hover:bg-fuchsia-500 group-hover:text-white",
+      "bg-fuchsia-700/12 text-fuchsia-700 dark:text-fuchsia-400 group-hover:bg-fuchsia-700 group-hover:text-white",
   },
 ] as const;
 
