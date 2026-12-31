@@ -9,6 +9,8 @@ import {
   Headphones,
   Layers,
   MessageSquare,
+  Music,
+  Quote,
   Sparkles,
   Video,
 } from "lucide-react";
@@ -18,6 +20,51 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CourseCard, type CourseSummary } from "@/features/courses";
 import { InstructorCard, type InstructorProfile } from "@/features/instructors";
 import { HeroSearch } from "./hero-search";
+
+const FREE_RESOURCES = [
+  {
+    title: "پادکست‌ها",
+    subtitle: "شنیداری با متن کامل",
+    href: "/podcasts",
+    icon: Headphones,
+    iconBg: "bg-sky-500/12 text-sky-600 dark:text-sky-400",
+  },
+  {
+    title: "کتاب‌های داستانی",
+    subtitle: "داستان و PDF سطح‌بندی",
+    href: "/books",
+    icon: BookOpen,
+    iconBg: "bg-emerald-500/12 text-emerald-600 dark:text-emerald-400",
+  },
+  {
+    title: "فلش‌کارت واژگان",
+    subtitle: "مرور سه‌بعدی با مثال",
+    href: "/flashcards",
+    icon: Layers,
+    iconBg: "bg-amber-500/12 text-amber-600 dark:text-amber-400",
+  },
+  {
+    title: "اصطلاحات و Chunks",
+    subtitle: "عبارات آماده مکالمه",
+    href: "/idioms",
+    icon: Sparkles,
+    iconBg: "bg-violet-500/12 text-violet-600 dark:text-violet-400",
+  },
+  {
+    title: "ضرب‌المثل‌ها",
+    subtitle: "با معادل دقیق فارسی",
+    href: "/proverbs",
+    icon: Quote,
+    iconBg: "bg-rose-500/12 text-rose-600 dark:text-rose-400",
+  },
+  {
+    title: "موسیقی با متن",
+    subtitle: "آهنگ همراه با ترجمه",
+    href: "/music",
+    icon: Music,
+    iconBg: "bg-fuchsia-500/12 text-fuchsia-600 dark:text-fuchsia-400",
+  },
+] as const;
 
 const PLATFORM_MODULES = [
   {
@@ -132,6 +179,55 @@ export function HomeHero({
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Free Resources Category Strip (Model 1: Compact Icon Cards) */}
+      <section className="mx-auto max-w-6xl space-y-6 px-4 sm:px-6">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-2">
+              <span className="h-5 w-1.5 rounded-full bg-primary" />
+              <h2 className="text-xl font-extrabold sm:text-2xl">
+                منابع رایگان یادگیری
+              </h2>
+              <Badge
+                variant="secondary"
+                className="rounded-full bg-primary/10 px-2.5 text-[11px] font-bold text-primary"
+              >
+                ۱۰۰٪ رایگان
+              </Badge>
+            </div>
+            <p className="text-xs text-muted-foreground sm:text-sm">
+              دسته‌بندی ابزارها و محتوای رایگان برای تقویت روزانه زبان انگلیسی و
+              آلمانی
+            </p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-6">
+          {FREE_RESOURCES.map((item) => {
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="group flex flex-col items-center rounded-2xl border border-border/80 bg-card px-3.5 py-5 text-center shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-md"
+              >
+                <span
+                  className={`mb-3.5 flex size-12 items-center justify-center rounded-2xl transition-transform duration-200 group-hover:scale-105 ${item.iconBg}`}
+                >
+                  <Icon className="size-5" />
+                </span>
+                <h3 className="text-sm font-extrabold text-foreground transition-colors group-hover:text-primary">
+                  {item.title}
+                </h3>
+                <p className="mt-1 text-[11px] leading-5 text-muted-foreground">
+                  {item.subtitle}
+                </p>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
