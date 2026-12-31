@@ -29,7 +29,8 @@ const FREE_RESOURCES = [
     banner: "/images/banners/podcast-section.webp",
     imagePosition: "object-center",
     icon: Headphones,
-    iconBg: "bg-sky-500/12 text-sky-600 dark:text-sky-400",
+    iconBg:
+      "bg-sky-500/12 text-sky-600 dark:text-sky-400 group-hover:bg-sky-500 group-hover:text-white",
   },
   {
     title: "کتاب‌های داستانی",
@@ -38,7 +39,8 @@ const FREE_RESOURCES = [
     banner: "/images/banners/books-section.webp",
     imagePosition: "object-center",
     icon: BookOpen,
-    iconBg: "bg-emerald-500/12 text-emerald-600 dark:text-emerald-400",
+    iconBg:
+      "bg-emerald-500/12 text-emerald-600 dark:text-emerald-400 group-hover:bg-emerald-500 group-hover:text-white",
   },
   {
     title: "فلش‌کارت واژگان",
@@ -47,7 +49,8 @@ const FREE_RESOURCES = [
     banner: "/images/banners/vocab-section.webp",
     imagePosition: "object-[50%_60%]",
     icon: Layers,
-    iconBg: "bg-amber-500/12 text-amber-600 dark:text-amber-400",
+    iconBg:
+      "bg-amber-500/12 text-amber-600 dark:text-amber-400 group-hover:bg-amber-500 group-hover:text-white",
   },
   {
     title: "اصطلاحات و Chunks",
@@ -56,7 +59,8 @@ const FREE_RESOURCES = [
     banner: "/images/banners/idioms&chunks-section.webp",
     imagePosition: "object-center",
     icon: Sparkles,
-    iconBg: "bg-violet-500/12 text-violet-600 dark:text-violet-400",
+    iconBg:
+      "bg-violet-500/12 text-violet-600 dark:text-violet-400 group-hover:bg-violet-500 group-hover:text-white",
   },
   {
     title: "ضرب‌المثل‌ها",
@@ -65,7 +69,8 @@ const FREE_RESOURCES = [
     banner: "/images/banners/proverbs-section.webp",
     imagePosition: "object-center",
     icon: Quote,
-    iconBg: "bg-rose-500/12 text-rose-600 dark:text-rose-400",
+    iconBg:
+      "bg-rose-500/12 text-rose-600 dark:text-rose-400 group-hover:bg-rose-500 group-hover:text-white",
   },
   {
     title: "موسیقی با متن",
@@ -74,7 +79,8 @@ const FREE_RESOURCES = [
     banner: "/images/banners/music-section.webp",
     imagePosition: "object-center",
     icon: Music,
-    iconBg: "bg-fuchsia-500/12 text-fuchsia-600 dark:text-fuchsia-400",
+    iconBg:
+      "bg-fuchsia-500/12 text-fuchsia-600 dark:text-fuchsia-400 group-hover:bg-fuchsia-500 group-hover:text-white",
   },
 ] as const;
 
@@ -246,7 +252,7 @@ export function HomeHero({
                 <div className="flex items-center justify-between gap-3 px-4 py-3.5">
                   <div className="flex min-w-0 items-center gap-3">
                     <span
-                      className={`flex size-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105 ${item.iconBg}`}
+                      className={`flex size-10 shrink-0 items-center justify-center rounded-xl transition-all duration-300 group-hover:scale-105 ${item.iconBg}`}
                     >
                       <Icon className="size-4.5" />
                     </span>
