@@ -23,44 +23,56 @@ import { HeroSearch } from "./hero-search";
 
 const FREE_RESOURCES = [
   {
-    title: "پادکست‌ها",
-    subtitle: "شنیداری با متن کامل",
+    title: "پادکست‌های آموزشی",
+    subtitle: "تقویت شنیداری با متن کامل",
     href: "/podcasts",
+    banner: "/images/banners/podcast-section.webp",
+    imagePosition: "object-center",
     icon: Headphones,
     iconBg: "bg-sky-500/12 text-sky-600 dark:text-sky-400",
   },
   {
     title: "کتاب‌های داستانی",
-    subtitle: "داستان و PDF سطح‌بندی",
+    subtitle: "مطالعه و دانلود PDF سطح‌بندی‌شده",
     href: "/books",
+    banner: "/images/banners/books-section.webp",
+    imagePosition: "object-center",
     icon: BookOpen,
     iconBg: "bg-emerald-500/12 text-emerald-600 dark:text-emerald-400",
   },
   {
     title: "فلش‌کارت واژگان",
-    subtitle: "مرور سه‌بعدی با مثال",
+    subtitle: "مرور سه‌بعدی کلمات با مثال",
     href: "/flashcards",
+    banner: "/images/banners/vocab-section.webp",
+    imagePosition: "object-[50%_60%]",
     icon: Layers,
     iconBg: "bg-amber-500/12 text-amber-600 dark:text-amber-400",
   },
   {
     title: "اصطلاحات و Chunks",
-    subtitle: "عبارات آماده مکالمه",
+    subtitle: "عبارات آماده و کاربردی مکالمه",
     href: "/idioms",
+    banner: "/images/banners/idioms&chunks-section.webp",
+    imagePosition: "object-center",
     icon: Sparkles,
     iconBg: "bg-violet-500/12 text-violet-600 dark:text-violet-400",
   },
   {
     title: "ضرب‌المثل‌ها",
-    subtitle: "با معادل دقیق فارسی",
+    subtitle: "با معادل دقیق فارسی و مثال",
     href: "/proverbs",
+    banner: "/images/banners/proverbs-section.webp",
+    imagePosition: "object-center",
     icon: Quote,
     iconBg: "bg-rose-500/12 text-rose-600 dark:text-rose-400",
   },
   {
     title: "موسیقی با متن",
-    subtitle: "آهنگ همراه با ترجمه",
+    subtitle: "یادگیری زبان با لیریکس و ترجمه",
     href: "/music",
+    banner: "/images/banners/music-section.webp",
+    imagePosition: "object-center",
     icon: Music,
     iconBg: "bg-fuchsia-500/12 text-fuchsia-600 dark:text-fuchsia-400",
   },
@@ -182,7 +194,7 @@ export function HomeHero({
         </div>
       </section>
 
-      {/* Free Resources Category Strip (Model 1: Compact Icon Cards) */}
+      {/* Free Resources Banner Cards (Model 2: Visual Banner Grid) */}
       <section className="mx-auto max-w-6xl space-y-6 px-4 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-1.5">
@@ -205,26 +217,50 @@ export function HomeHero({
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {FREE_RESOURCES.map((item) => {
             const Icon = item.icon;
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className="group flex flex-col items-center rounded-2xl border border-border/80 bg-card px-3.5 py-5 text-center shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-md"
+                className="group overflow-hidden rounded-2xl border border-border/80 bg-card shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg"
               >
-                <span
-                  className={`mb-3.5 flex size-12 items-center justify-center rounded-2xl transition-transform duration-200 group-hover:scale-105 ${item.iconBg}`}
-                >
-                  <Icon className="size-5" />
-                </span>
-                <h3 className="text-sm font-extrabold text-foreground transition-colors group-hover:text-primary">
-                  {item.title}
-                </h3>
-                <p className="mt-1 text-[11px] leading-5 text-muted-foreground">
-                  {item.subtitle}
-                </p>
+                <div className="relative aspect-[16/8] w-full overflow-hidden bg-muted">
+                  <Image
+                    src={item.banner}
+                    alt={item.title}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className={`object-cover transition-transform duration-500 group-hover:scale-105 ${item.imagePosition}`}
+                  />
+                  <div
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-black/5 to-transparent"
+                  />
+                  <span className="absolute top-3 left-3 rounded-full bg-black/55 px-2.5 py-0.5 text-[11px] font-bold text-white backdrop-blur-sm">
+                    رایگان
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-between gap-3 px-4 py-3.5">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span
+                      className={`flex size-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105 ${item.iconBg}`}
+                    >
+                      <Icon className="size-4.5" />
+                    </span>
+                    <div className="min-w-0">
+                      <h3 className="truncate text-sm font-extrabold text-foreground transition-colors group-hover:text-primary">
+                        {item.title}
+                      </h3>
+                      <p className="truncate text-xs text-muted-foreground">
+                        {item.subtitle}
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowLeft className="size-4 shrink-0 text-muted-foreground transition-all duration-200 group-hover:-translate-x-1 group-hover:text-primary" />
+                </div>
               </Link>
             );
           })}
