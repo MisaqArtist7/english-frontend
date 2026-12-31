@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 import {
   Bookmark,
   Globe,
@@ -138,42 +139,48 @@ export function FlashcardsCatalog({
 
   return (
     <div className="space-y-8">
-      {/* Hero Banner */}
-      <section className="relative overflow-hidden rounded-3xl border border-primary/15 bg-gradient-to-l from-primary/14 via-primary/6 to-card px-6 py-8 shadow-sm sm:px-10 sm:py-10">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-20 -left-16 size-64 rounded-full bg-primary/15 blur-3xl"
-        />
+      {/* Boxed Rounded Hero Banner + Floating Intro/Search Card */}
+      <div>
+        <section className="overflow-hidden rounded-3xl border border-border/80 bg-muted/40 shadow-sm">
+          <div className="relative h-[200px] w-full overflow-hidden sm:h-[300px] md:h-[380px] lg:h-[440px]">
+            <Image
+              src="/images/banners/vocab-section.webp"
+              alt="بنر فلش‌کارت واژگان انگلیسی و آلمانی"
+              fill
+              priority
+              sizes="90vw"
+              className="object-cover object-center"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-black/15 to-black/10"
+            />
+          </div>
+        </section>
 
-        <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-          <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-background/85 px-3.5 py-1.5 text-xs font-semibold text-primary">
-              <Layers className="size-3.5" />
-              <span>فلش‌کارت سه‌بعدی تعاملی • هاور کن تا پشتش برگردد!</span>
-            </div>
-
-            <h1 className="text-3xl font-black tracking-tight text-foreground sm:text-4xl">
-              فلش‌کارت واژگان{" "}
-              <span className="text-primary">انگلیسی و آلمانی</span>
+        <div className="relative z-10 mx-auto -mt-3 flex w-[90%] flex-col gap-4 rounded-2xl border border-border/80 bg-card px-5 py-4 shadow-xs lg:flex-row lg:items-center lg:justify-between lg:px-6">
+          <div className="space-y-1">
+            <h1 className="flex items-center gap-2 text-lg font-black text-foreground sm:text-xl">
+              <Layers className="size-5 text-primary" />
+              فلش‌کارت واژگان انگلیسی و آلمانی
             </h1>
-
-            <p className="max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
-              موس را روی هر کارت ببرید (یا در موبایل لمس کنید) تا کارت برگردد و
-              معنی فارسی همراه با چند جمله مثال و ترجمه فارسی را ببینید.
+            <p className="text-xs text-muted-foreground sm:text-sm">
+              موس را روی هر کارت ببرید (یا در موبایل لمس کنید) تا پشت کارت برگردد
+              و معنی فارسی همراه با جملات مثال و ترجمه را ببینید.
             </p>
           </div>
 
-          <div className="relative w-full max-w-sm">
+          <div className="relative w-full sm:w-72">
             <Search className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="جستجو در کلمه یا معنی فارسی..."
-              className="h-11 rounded-full border-border/80 bg-background/90 pr-10 text-sm"
+              className="h-10 rounded-full pr-10 text-xs sm:text-sm"
             />
           </div>
         </div>
-      </section>
+      </div>
 
       {/* Filter Bar */}
       <div className="space-y-3">
