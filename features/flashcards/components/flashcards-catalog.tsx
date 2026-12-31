@@ -142,14 +142,14 @@ export function FlashcardsCatalog({
       {/* Boxed Rounded Hero Banner + Floating Intro/Search Card */}
       <div>
         <section className="overflow-hidden rounded-3xl border border-border/80 bg-muted/40 shadow-sm">
-          <div className="relative h-[200px] w-full overflow-hidden sm:h-[300px] md:h-[380px] lg:h-[440px]">
+          <div className="relative h-[220px] w-full overflow-hidden sm:h-[310px] md:h-[400px] lg:h-[480px]">
             <Image
               src="/images/banners/vocab-section.webp"
               alt="بنر فلش‌کارت واژگان انگلیسی و آلمانی"
               fill
               priority
               sizes="90vw"
-              className="object-cover object-center"
+              className="object-cover object-[50%_60%]"
             />
             <div
               aria-hidden
