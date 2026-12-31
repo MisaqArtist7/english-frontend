@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import {
+  Award,
   BadgeCheck,
   BookOpen,
   Check,
@@ -34,12 +35,14 @@ import {
   type OrderItem,
 } from "@/features/orders";
 import { CourseManager } from "@/features/courses/components/course-manager";
+import { AdminPlacementPanel } from "@/features/placement-tests/components/admin-placement-panel";
 import { PodcastManager } from "@/features/podcasts/components/podcast-manager";
 import { getManagePodcasts } from "@/features/podcasts/services/podcast.client";
 import { ApiError, apiRequest, formatToman } from "@/lib/api-client";
 
 type AdminTab =
   | "orders"
+  | "placements"
   | "coupons"
   | "comments"
   | "instructors"
@@ -253,6 +256,7 @@ export function AdminPanel() {
         {(
           [
             { id: "orders", label: "بررسی فیش‌ها", icon: Receipt },
+            { id: "placements", label: "تعیین سطح‌ها", icon: Award },
             { id: "coupons", label: "کدهای تخفیف", icon: Tag },
             { id: "comments", label: "صف دیدگاه‌ها", icon: MessageSquare },
             { id: "instructors", label: "تایید اساتید", icon: BadgeCheck },
@@ -286,7 +290,7 @@ export function AdminPanel() {
         <Card>
           <CardHeader>
             <CardTitle className="text-base">
-              صف بررسی فیش‌های کارت‌به‌کارت (`PATCH /api/v1/orders/:id/review`)
+              صف بررسی فیش‌های کارت‌به‌کارت
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -359,12 +363,14 @@ export function AdminPanel() {
         </Card>
       )}
 
+      {tab === "placements" && <AdminPlacementPanel />}
+
       {tab === "coupons" && (
         <div className="space-y-6">
           <Card>
             <CardHeader>
               <CardTitle className="text-base">
-                ساخت کد تخفیف جدید (`POST /api/v1/orders/coupons`)
+                ساخت کد تخفیف جدید
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -434,7 +440,7 @@ export function AdminPanel() {
         <Card>
           <CardHeader>
             <CardTitle className="text-base">
-              صف تایید دیدگاه‌ها (`GET /api/v1/comments/pending`)
+              صف تایید دیدگاه‌ها
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
@@ -487,7 +493,7 @@ export function AdminPanel() {
         <Card>
           <CardHeader>
             <CardTitle className="text-base">
-              تایید یا لغو تایید مدرس (`PATCH /api/v1/instructors/:id/verify`)
+              تایید یا لغو تایید مدرس
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">

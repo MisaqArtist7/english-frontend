@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import {
+  Award,
   BookOpen,
   Headphones,
   MessageSquare,
@@ -14,10 +15,11 @@ import { useAuth } from "@/features/auth";
 import { CourseManager } from "@/features/courses/components/course-manager";
 import { createDiscussion } from "@/features/discussions/services/discussion.client";
 import { createLiveClass } from "@/features/live-classes/services/live-class.client";
+import { InstructorPlacementPanel } from "@/features/placement-tests/components/instructor-placement-panel";
 import { PodcastManager } from "@/features/podcasts/components/podcast-manager";
 import { ApiError } from "@/lib/api-client";
 
-type InstructorTab = "course" | "live_class" | "discussion" | "podcast";
+type InstructorTab = "course" | "live_class" | "discussion" | "placement" | "podcast";
 
 export function InstructorPanel() {
   const { token } = useAuth();
@@ -128,6 +130,7 @@ export function InstructorPanel() {
             { id: "course", label: "ساخت دوره ضبط‌شده", icon: BookOpen },
             { id: "live_class", label: "ساخت کلاس آنلاین", icon: Video },
             { id: "discussion", label: "زمان‌بندی Free Discussion", icon: MessageSquare },
+            { id: "placement", label: "ارزیابی تعیین سطح", icon: Award },
             { id: "podcast", label: "انتشار پادکست", icon: Headphones },
           ] as const
         ).map((item) => {
@@ -159,7 +162,7 @@ export function InstructorPanel() {
         <Card>
           <CardHeader>
             <CardTitle className="text-base">
-              ایجاد کلاس آنلاین جدید (`POST /api/v1/live-classes`)
+              ایجاد کلاس آنلاین جدید
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -225,7 +228,7 @@ export function InstructorPanel() {
         <Card>
           <CardHeader>
             <CardTitle className="text-base">
-              زمان‌بندی جلسه مکالمه آزاد (`POST /api/v1/discussions`)
+              زمان‌بندی جلسه مکالمه آزاد
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -271,6 +274,8 @@ export function InstructorPanel() {
           </CardContent>
         </Card>
       )}
+
+      {tab === "placement" && <InstructorPlacementPanel />}
 
       {tab === "podcast" && <PodcastManager canDelete={false} />}
     </div>

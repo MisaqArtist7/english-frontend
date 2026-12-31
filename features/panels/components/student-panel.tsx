@@ -23,14 +23,23 @@ import {
 } from "@/features/discussions/services/discussion.client";
 import type { DiscussionBookingItem } from "@/features/discussions/types/discussion.types";
 import { getMyLiveClassEnrollments } from "@/features/live-classes/services/live-class.client";
+import {
+  getMyCalendar,
+  type CalendarSessionItem,
+} from "@/features/live-classes/services/scheduling.client";
 import type { LiveClassItem } from "@/features/live-classes/types/live-class.types";
 import {
   getMyOrders,
   submitOrderReceipt,
   type OrderItem,
 } from "@/features/orders";
+import { CompletePlacementRequestCard } from "@/features/placement-tests/components/complete-placement-request-card";
 import { getMyPlacementAttempts } from "@/features/placement-tests/services/placement.client";
-import type { PlacementAttempt } from "@/features/placement-tests/types/placement.types";
+import {
+  PLACEMENT_SKILL_LABELS,
+  type PlacementAttempt,
+  type PlacementSkill,
+} from "@/features/placement-tests/types/placement.types";
 import { ApiError, apiRequest, formatToman } from "@/lib/api-client";
 
 type StudentTab =
@@ -51,6 +60,10 @@ export function StudentPanel() {
   const { user, token } = useAuth();
   const [tab, setTab] = useState<StudentTab>("learning");
   const [liveClasses, setLiveClasses] = useState<LiveClassItem[]>([]);
+  const [enrolledCourses, setEnrolledCourses] = useState<
+    { enrollmentId: number; course: { id: number; title: string; slug: string; level: string } }[]
+  >([]);
+  const [calendar, setCalendar] = useState<CalendarSessionItem[]>([]);
   const [bookings, setBookings] = useState<DiscussionBookingItem[]>([]);
   const [orders, setOrders] = useState<OrderItem[]>([]);
   const [attempts, setAttempts] = useState<PlacementAttempt[]>([]);
@@ -72,15 +85,21 @@ export function StudentPanel() {
 
     Promise.allSettled([
       getMyLiveClassEnrollments(token),
+      apiRequest<
+        { enrollmentId: number; course: { id: number; title: string; slug: string; level: string } }[]
+      >("/courses/my-enrollments", { token }),
       getMyDiscussionBookings(token),
       getMyOrders(token),
       getMyPlacementAttempts(token),
-    ]).then(([lc, db, ord, att]) => {
+      getMyCalendar(token),
+    ]).then(([lc, crs, db, ord, att, cal]) => {
       if (!active) return;
       if (lc.status === "fulfilled") setLiveClasses(lc.value);
+      if (crs.status === "fulfilled") setEnrolledCourses(crs.value);
       if (db.status === "fulfilled") setBookings(db.value);
       if (ord.status === "fulfilled") setOrders(ord.value);
       if (att.status === "fulfilled") setAttempts(att.value);
+      if (cal.status === "fulfilled") setCalendar(cal.value);
     });
 
     return () => {
@@ -245,7 +264,67 @@ export function StudentPanel() {
       )}
 
       {tab === "learning" && (
-        <Card>
+        <div className="space-y-6">
+          {calendar.length > 0 && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-base">
+                  برنامه جلسات پیش‌رو (تقویم آموزشی من)
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2.5">
+                {calendar.map((item) => (
+                  <div
+                    key={`${item.type}-${item.id}`}
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-muted/30 p-3.5"
+                  >
+                    <div className="space-y-0.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Badge variant="outline" className="text-[11px]">
+                          {item.type === "live_class_session"
+                            ? "جلسه کلاس آنلاین"
+                            : "مکالمه آزاد"}
+                        </Badge>
+                        <p className="text-sm font-bold">{item.title}</p>
+                        {item.status === "rescheduled" && (
+                          <Badge variant="secondary" className="text-[11px]">
+                            تغییر زمان داده‌شده
+                          </Badge>
+                        )}
+                        {item.status === "cancelled" && (
+                          <Badge variant="destructive" className="text-[11px]">
+                            لغو شده
+                          </Badge>
+                        )}
+                      </div>
+                      <p className="text-xs text-muted-foreground">
+                        {item.parentTitle ? `${item.parentTitle} • ` : ""}
+                        {new Date(item.startsAt).toLocaleString("fa-IR")}
+                      </p>
+                    </div>
+                    {item.meetingUrl && item.status !== "cancelled" && (
+                      <Button
+                        size="xs"
+                        className="gap-1"
+                        render={
+                          <a
+                            href={item.meetingUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                          />
+                        }
+                      >
+                        <ExternalLink className="size-3" />
+                        ورود به جلسه
+                      </Button>
+                    )}
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+          )}
+
+          <Card>
           <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle className="text-base">
               کلاس‌ها و دوره‌های ثبت‌نام‌شده
@@ -255,12 +334,34 @@ export function StudentPanel() {
             </Button>
           </CardHeader>
           <CardContent className="space-y-3">
-            {liveClasses.length === 0 ? (
+            {liveClasses.length === 0 && enrolledCourses.length === 0 ? (
               <div className="rounded-xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
                 هنوز در دوره یا کلاس آنلاینی ثبت‌نام نکرده‌اید.
               </div>
             ) : (
-              liveClasses.map((lc) => (
+              <>
+                {enrolledCourses.map((item) => (
+                  <div
+                    key={`course-${item.enrollmentId}`}
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-muted/30 p-4"
+                  >
+                    <div className="flex items-center gap-2">
+                      <Badge variant="secondary">دوره ضبط‌شده</Badge>
+                      <p className="text-sm font-bold">{item.course.title}</p>
+                      <Badge variant="outline" className="font-mono text-xs">
+                        {item.course.level}
+                      </Badge>
+                    </div>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      render={<Link href={`/courses/${item.course.slug}`} />}
+                    >
+                      مشاهده جلسات دوره
+                    </Button>
+                  </div>
+                ))}
+                {liveClasses.map((lc) => (
                 <div
                   key={lc.id}
                   className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-muted/30 p-4"
@@ -288,10 +389,12 @@ export function StudentPanel() {
                     </Button>
                   )}
                 </div>
-              ))
+              ))}
+              </>
             )}
           </CardContent>
         </Card>
+        </div>
       )}
 
       {tab === "discussions" && (
@@ -435,48 +538,80 @@ export function StudentPanel() {
       )}
 
       {tab === "placements" && (
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle className="text-base">
-              کارنامه آزمون‌های تعیین سطح
-            </CardTitle>
-            <Button
-              size="xs"
-              variant="outline"
-              render={<Link href="/placement-tests" />}
-            >
-              آزمون جدید
-            </Button>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            {attempts.map((att) => (
-              <div
-                key={att.id}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-muted/30 p-4"
-              >
-                <div>
-                  <p className="text-sm font-bold">
-                    {att.test?.title ?? `آزمون #${att.testId}`}
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    امتیاز: {att.score} از {att.maxScore} •{" "}
-                    {new Date(att.completedAt).toLocaleDateString("fa-IR")}
-                  </p>
-                </div>
-                <Badge className="font-mono text-sm">
-                  سطح {att.determinedLevel}
-                </Badge>
+        <div className="space-y-6">
+          <CompletePlacementRequestCard />
+
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between">
+              <div>
+                <CardTitle className="text-base">
+                  سوابق آزمون‌های آنلاین سریع (سطح تخمینی)
+                </CardTitle>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  نتایج زیر بر اساس آزمون خودکار آنلاین بوده و تخمینی هستند.
+                </p>
               </div>
-            ))}
-          </CardContent>
-        </Card>
+              <Button
+                size="xs"
+                variant="outline"
+                render={<Link href="/placement-tests" />}
+              >
+                آزمون جدید
+              </Button>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              {attempts.length === 0 ? (
+                <div className="rounded-xl border border-dashed border-border p-6 text-center text-xs text-muted-foreground">
+                  هنوز در آزمون تعیین سطح آنلاین شرکت نکرده‌اید.
+                </div>
+              ) : (
+                attempts.map((att) => (
+                  <div
+                    key={att.id}
+                    className="space-y-2 rounded-xl border border-border bg-muted/30 p-4"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div>
+                        <p className="text-sm font-bold">
+                          {att.test?.title ?? `آزمون #${att.testId}`}
+                        </p>
+                        <p className="text-xs text-muted-foreground">
+                          امتیاز: {att.score} از {att.maxScore} •{" "}
+                          {new Date(att.completedAt).toLocaleDateString("fa-IR")}
+                        </p>
+                      </div>
+                      <Badge variant="secondary" className="font-mono text-sm">
+                        سطح تخمینی: {att.determinedLevel}
+                      </Badge>
+                    </div>
+                    {att.skillResults && att.skillResults.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {att.skillResults.map((sr) => (
+                          <Badge
+                            key={sr.skill}
+                            variant="outline"
+                            className="text-[11px]"
+                          >
+                            {PLACEMENT_SKILL_LABELS[sr.skill as PlacementSkill] ??
+                              sr.skill}
+                            : {sr.estimatedLevel} ({sr.percentage}٪)
+                          </Badge>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ))
+              )}
+            </CardContent>
+          </Card>
+        </div>
       )}
 
       {tab === "apply" && (
         <Card>
           <CardHeader>
             <CardTitle className="text-base">
-              فرم درخواست همکاری به عنوان مدرس (`POST /api/v1/instructors/apply`)
+              فرم درخواست همکاری به عنوان مدرس
             </CardTitle>
           </CardHeader>
           <CardContent>

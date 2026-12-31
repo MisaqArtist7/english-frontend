@@ -60,3 +60,14 @@ export async function apiRequest<T>(
 export function formatToman(amount: number): string {
   return `${new Intl.NumberFormat("fa-IR").format(amount)} تومان`;
 }
+
+/**
+ * Prevents silently displaying mock data in production when the backend API fails.
+ * Mock fallbacks remain available in local development or when explicitly opted in.
+ */
+export function shouldUseDevMockFallback(): boolean {
+  return (
+    process.env.NODE_ENV !== "production" ||
+    process.env.NEXT_PUBLIC_ALLOW_MOCK_FALLBACK === "true"
+  );
+}

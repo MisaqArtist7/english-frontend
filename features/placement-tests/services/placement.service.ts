@@ -1,5 +1,5 @@
 import { cacheLife } from "next/cache";
-import { apiRequest } from "@/lib/api-client";
+import { apiRequest, shouldUseDevMockFallback } from "@/lib/api-client";
 import type { Language } from "@/types/common";
 import type {
   PlacementAttempt,
@@ -111,6 +111,9 @@ export async function getPlacementTests(
     );
     return { data, isMock: false };
   } catch {
+    if (!shouldUseDevMockFallback()) {
+      return { data: [], isMock: false };
+    }
     const filtered = language
       ? MOCK_PLACEMENT_TESTS.filter((t) => t.language === language)
       : MOCK_PLACEMENT_TESTS;
@@ -130,6 +133,9 @@ export async function getPlacementTestBySlug(
     );
     return { data, isMock: false };
   } catch {
+    if (!shouldUseDevMockFallback()) {
+      return { data: null, isMock: false };
+    }
     const found = MOCK_PLACEMENT_TESTS.find((t) => t.slug === slug) ?? null;
     return { data: found, isMock: true };
   }
